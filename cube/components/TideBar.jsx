@@ -180,7 +180,7 @@ export function TideBar({ t: t0, focused, onLaunchpad, onControlCenter, controlC
       ...(getApp('store') ? [(() => { const n = storeUpdates(); return { label: tr('shell.menu.store'), hint: n ? tr('shell.menu.storeUpdates', { count: n }) : undefined,
         onClick: () => wm.open('store', n ? { args: { page: 'updates' } } : undefined) }; })()] : []),
       { label: tr('shell.menu.apps'), hint: 'F4', onClick: onLaunchpad },
-      ...(cubeOn() ? [{ label: tr('shell.cube.turn'), hint: '❖⇧↑', onClick: () => openCube() }] : []),
+      ...(cubeOn() ? [{ label: tr('shell.cube.turn'), hint: '❖⇧↑', cubeTrigger: true, onClick: () => openCube() }] : []),
       '-',
       { label: tr('shell.menu.recent'), submenu: recentItems(10) },
       '-',

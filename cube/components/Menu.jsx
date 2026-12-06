@@ -22,6 +22,9 @@ export const menuHasKeys = () => keyTokens.has(textFocusOwner());
 // A press in a menu is not a press elsewhere: the menu keeps the keyboard (sdk/components.jsx drops it otherwise).
 const keepKeys = () => { const o = textFocusOwner(); if (keyTokens.has(o)) takeTextFocus(o, keyTokens.get(o)); };
 
+// item.cubeTrigger: choosing the row opens the desktop cube ("Turn the cube"). lord-server lets lord.cube.open follow
+// only the person's own press on the row, or their Enter or Space while it is the highlighted one ('key'), checked in
+// C (server/src/cube/trigger.h): never an agent's click or key.
 function Item({ item, onPick, active, onEnter }) {
   const t = useTheme();
   if (item === '-') return <View style={{ height: 1, marginVertical: 4, marginHorizontal: 8, backgroundColor: t.separator }} />;
@@ -30,6 +33,7 @@ function Item({ item, onPick, active, onEnter }) {
   const lit = active && !off;
   return (
     <View onMouseEnter={onEnter} onClick={() => { if (!off) onPick(); }} handsFinal={item.final === true ? true : undefined}
+      cubeTrigger={item.cubeTrigger && !off ? (lit ? 'key' : true) : undefined}
       style={{ height: ROW, paddingHorizontal: 10, marginHorizontal: 5, borderRadius: 5, flexDirection: 'row', alignItems: 'center',
         backgroundColor: lit ? t.accent : 'transparent' }}>
       <Text style={{ width: 16, fontSize: 12, color: lit ? '#fff' : t.text }}>{item.checked ? '✓' : ''}</Text>
