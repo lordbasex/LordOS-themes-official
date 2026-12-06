@@ -74,7 +74,8 @@ function BellGlyph({ color, dot }) {
 }
 
 // The face pager: one rounded square per desktop, the one showing lit. Its own small component, so the bar doesn't draw
-// again when the desktop changes.
+// again when the desktop changes. Each square is the cube's trigger (cubeTrigger, lord-server's src/cube/trigger.h):
+// the person's press on it is what lets lord.cube.open follow; without the mark a click only ever opened the Overview.
 function FacePager({ t }) {
   const list = useStore(desktopList);
   const active = useStore(activeDesktop);
@@ -85,6 +86,7 @@ function FacePager({ t }) {
         const on = id === active;
         return (
           <View key={id} accessibilityLabel={desktopName(id)} onMouseEnter={() => setHover(id)} onMouseLeave={() => setHover(null)}
+            cubeTrigger={cubeOn()}
             onClick={() => { if (!on) switchDesktop(id); else if (!(cubeOn() && openCube())) toggleOverview(); }}
             style={{ width: 18, height: PILL_H - 8, alignItems: 'center', justifyContent: 'center' }}>
             <View style={{ width: on ? 15 : 12, height: on ? 15 : 12, borderRadius: 4,
