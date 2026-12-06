@@ -52,7 +52,7 @@ export function makeTheme({ mode, accent, effects }) {
     windowBorder: dark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.14)',
     titleBg: dark ? '#2b2b30' : '#ececef',
     dockBg: dark ? (effects ? 'rgba(46,46,56,0.42)' : '#2a2a30') : (effects ? 'rgba(255,255,255,0.38)' : '#f2f2f5'),
-    dockBorder: dark ? 'rgba(255,255,255,0.18)' : 'rgba(255,255,255,0.55)',
+    dockBorder: dark ? 'rgba(255,255,255,0.18)' : (effects ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.10)'),
     lightOff: dark ? '#4a4a50' : '#c8c8cc',
     // overlay scroll bars (sdk/components.jsx ScrollView): a soft pill
     scrollThumb: dark ? 'rgba(255,255,255,0.32)' : 'rgba(0,0,0,0.3)',
