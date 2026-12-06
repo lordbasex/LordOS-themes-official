@@ -871,6 +871,155 @@
      "caption": "Light mode: its own wallpaper, Settings → Appearance and the Calculator"
     }
    ]
+  },
+  {
+   "id": "cube",
+   "folder": "cube",
+   "name": "Cube",
+   "description": "Floating glass pills, a reef of apps and desktops on a 3D glass cube.",
+   "author": "Federico Pereira",
+   "email": "fpereira@iperfex.com",
+   "organization": "IPERFEX",
+   "license": "MIT",
+   "version": "0.8.10",
+   "minLordOS": "0.8.10",
+   "verified": false,
+   "official": true,
+   "files": [
+    {
+     "path": "assets/wallpapers/CREDITS.md",
+     "size": 1201,
+     "sha256": "d22d6a9e0de307082f4ea298ba36986afe7895de2b99626c7efa596929746655"
+    },
+    {
+     "path": "assets/wallpapers/reef-dusk.jpg",
+     "size": 379581,
+     "sha256": "5fd63edcdf7850e12bca9a1d956f0af683606333b39b998db201d20d48d0470e"
+    },
+    {
+     "path": "assets/wallpapers/reef-dusk@3840x2160.jpg",
+     "size": 1134456,
+     "sha256": "2db676ea73e3404ea51f6654af9007a11ab042ad909326604d66e9bced59cfec"
+    },
+    {
+     "path": "assets/wallpapers/reef-lagoon.jpg",
+     "size": 344984,
+     "sha256": "95fe23f4605cee04a63fda7ddf77669df1144f5aadc378799b7bff117c5cc075"
+    },
+    {
+     "path": "assets/wallpapers/reef-lagoon@3840x2160.jpg",
+     "size": 1060994,
+     "sha256": "71bc7b94a6e3deaef5d58fa70764ce4d836bbacbf71235ab3e3cf5a0d34b9075"
+    },
+    {
+     "path": "assets/wallpapers/thumbs/reef-dusk.jpg",
+     "size": 17750,
+     "sha256": "81e08b64cb7daed712ea95943be57d4246f6afffd6aaa81b7414a309cd697632"
+    },
+    {
+     "path": "assets/wallpapers/thumbs/reef-lagoon.jpg",
+     "size": 15581,
+     "sha256": "00d4a7d7c4df5c717bb6b395c286e6c10f61516bd770bc86b0dea82197b3853d"
+    },
+    {
+     "path": "components/ControlCenter.jsx",
+     "size": 20506,
+     "sha256": "08d457036ac0adfb6a0fafba0d9336bbe62d100bcc12bcc757534bd51ca412fb"
+    },
+    {
+     "path": "components/Launcher.jsx",
+     "size": 4847,
+     "sha256": "f5f6f78bda1ed341729a6bd965271d7fcbcc693e82922d74228fb2e49eab7e99"
+    },
+    {
+     "path": "components/Menu.jsx",
+     "size": 13115,
+     "sha256": "de858b220ae65b2f4b85a9219a4e91d9b4647cddab56d753cb0f2a5278a648bf"
+    },
+    {
+     "path": "components/NotificationCenter.jsx",
+     "size": 9709,
+     "sha256": "63b915536a19d6f903bdfc4a0d4d5479f16d8a53c41997889c05de8d49832edf"
+    },
+    {
+     "path": "components/Reef.jsx",
+     "size": 8142,
+     "sha256": "6005a9636188ef9250f990727f0d92cdc58f164de25c9beb623410f173630b0e"
+    },
+    {
+     "path": "components/TideBar.jsx",
+     "size": 18475,
+     "sha256": "e848584ba6ea459abb37437e6418f54b575f408dbfb6505fd2b252ebfaa82bb7"
+    },
+    {
+     "path": "components/Window.jsx",
+     "size": 11551,
+     "sha256": "875d202eec04f5a6e2793cef0350353ea98eac171d1b206cb50f4fc0102efbb5"
+    },
+    {
+     "path": "index.jsx",
+     "size": 18914,
+     "sha256": "2df43faf1c442fc5329762ec10ca512b038491a5f1111b40cc27f7eafbed931d"
+    },
+    {
+     "path": "theme.json",
+     "size": 839,
+     "sha256": "ef715bc86803649fcc18ef77ec5fde289660c82ca92f61cf25c03f48ff79cd10"
+    },
+    {
+     "path": "tokens.js",
+     "size": 3393,
+     "sha256": "2948af3154372cce0210c4c3af861fb5a53d9f5d19b0ff761b5a1db207a171a5"
+    }
+   ],
+   "docs": [
+    {
+     "path": "LICENSE",
+     "size": 1082,
+     "sha256": "cacaa7d9ddccc070415bf3ddb81c2f5931876b35e7aa2e8a02a6db848cb420c4"
+    },
+    {
+     "path": "PROVENANCE.md",
+     "size": 1708,
+     "sha256": "ae6fde11a30acda1a17050b631a87c0b5ed35c7de28b0e08ebc94cd334219fbb"
+    },
+    {
+     "path": "README.md",
+     "size": 2407,
+     "sha256": "2b482d0328bd696fcc99b62ffdddab1163b33f179c1b9b3cb47c40ef453393ad"
+    },
+    {
+     "path": "listing.json",
+     "size": 18213,
+     "sha256": "b3cba111b6e7a513359268b4963921fb285c1cb7c0ed109db6764f1c02d2cd9a"
+    }
+   ],
+   "screenshots": [
+    {
+     "path": "screenshots/arabic.png",
+     "size": 578236,
+     "sha256": "bd80209fa7fd27ed21df6214b94d8c8ce7eff6fc4f90af938d85761d0df14905",
+     "w": 1280,
+     "h": 720,
+     "caption": ""
+    },
+    {
+     "path": "screenshots/dark.png",
+     "size": 604739,
+     "sha256": "3d85a9fca0b30b8d3267a3440d1f18d6c44478a57e5fed75216d372ad6f3f275",
+     "w": 1280,
+     "h": 720,
+     "caption": "Dark mode: its own wallpaper, Settings → Appearance and the Calculator"
+    },
+    {
+     "path": "screenshots/light.png",
+     "size": 540554,
+     "sha256": "778230cc122fa6295b2ea94c6c016525bb424c7d971c7ac0d9d12d670af19418",
+     "w": 1280,
+     "h": 720,
+     "caption": "Light mode: its own wallpaper, Settings → Appearance and the Calculator"
+    }
+   ]
   }
  ]
 }
