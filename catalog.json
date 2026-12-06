@@ -1193,8 +1193,8 @@
     },
     {
      "path": "components/ControlCenter.jsx",
-     "size": 20506,
-     "sha256": "08d457036ac0adfb6a0fafba0d9336bbe62d100bcc12bcc757534bd51ca412fb"
+     "size": 20693,
+     "sha256": "dd0e2f022a97435fafdd89184a6f29c8ed388bea9e824eb56b3700094d377798"
     },
     {
      "path": "components/Launcher.jsx",
@@ -1208,8 +1208,8 @@
     },
     {
      "path": "components/NotificationCenter.jsx",
-     "size": 9709,
-     "sha256": "63b915536a19d6f903bdfc4a0d4d5479f16d8a53c41997889c05de8d49832edf"
+     "size": 9808,
+     "sha256": "e901a069671417b90887e443a42ce855b2a34a803f066c50af2375f5875fc9ab"
     },
     {
      "path": "components/Reef.jsx",
@@ -1218,8 +1218,8 @@
     },
     {
      "path": "components/TideBar.jsx",
-     "size": 18475,
-     "sha256": "e848584ba6ea459abb37437e6418f54b575f408dbfb6505fd2b252ebfaa82bb7"
+     "size": 18489,
+     "sha256": "e61812ae01bb4e2b3a688fc4eb83d30aa9bbde713a92ca3d92fcb9a73a052d91"
     },
     {
      "path": "components/Window.jsx",
@@ -1228,8 +1228,8 @@
     },
     {
      "path": "index.jsx",
-     "size": 18914,
-     "sha256": "2df43faf1c442fc5329762ec10ca512b038491a5f1111b40cc27f7eafbed931d"
+     "size": 19021,
+     "sha256": "96210a97dd712de871f55514d55ec3d42f1e86e40627e75da80fbb705b230a79"
     },
     {
      "path": "theme.json",

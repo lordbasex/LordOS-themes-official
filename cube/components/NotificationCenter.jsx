@@ -11,10 +11,11 @@ import { useEffect, useRef, useState } from 'react';
 
 const W = 340;
 
-// A chevron from two borders, pointing left or right (left to right always: months go forward to the right).
+// A chevron from two borders, pointing left or right (left to right always: months go forward to the right; its own
+// direction is ltr, so the end border is the right one in every language).
 function Arrow({ color, dir }) {
   return (
-    <View style={{ width: 5, height: 5, borderRightWidth: 1.5, borderBottomWidth: 1.5, borderColor: color, transform: `rotate(${dir === 'left' ? 135 : -45}deg)` }} />
+    <View style={{ direction: 'ltr', width: 5, height: 5, borderEndWidth: 1.5, borderBottomWidth: 1.5, borderColor: color, transform: `rotate(${dir === 'left' ? 135 : -45}deg)` }} />
   );
 }
 

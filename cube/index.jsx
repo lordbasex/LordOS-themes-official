@@ -63,8 +63,10 @@ const rgba = (hex, a) => {
   const n = parseInt(m[1], 16);
   return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
 };
+// the desktop icons' names sit on the reef in both modes: always the light ink
+const ICON_INK = '#e8fbff';
 const cubeIconLook = (t) => ({
-  label: '#e8fbff', labelShadow: '0 1px 2px rgba(0,8,14,0.85)', labelSel: '#ffffff', selFill: t.accent, selRadius: 6,
+  label: ICON_INK, labelShadow: '0 1px 2px rgba(0,8,14,0.85)', labelSel: '#ffffff', selFill: t.accent, selRadius: 6,
   iconSel: 'rgba(63,214,224,0.18)', iconRadius: 10, hover: 'rgba(63,214,224,0.10)', dropFill: 'rgba(63,214,224,0.28)',
   bandFill: rgba(t.accent, 0.16), bandBorder: rgba(t.accent, 0.85), tileFill: t.dockBg, tileText: t.menuText, font: 12,
 });

@@ -92,11 +92,12 @@ function SwitchTile({ t, on, label, detail, glyph, onToggle, onSettings }) {
   );
 }
 
-// A small chevron drawn with two borders (it doesn't depend on a font): down when closed, up when open.
+// A small chevron drawn with two borders (it doesn't depend on a font): down when closed, up when open. Its own
+// direction is ltr, so the end border is the right one in every language and the chevron never turns sideways.
 function Chevron({ color, open }) {
   return (
     <View style={{ width: 12, height: 12, alignItems: 'center', justifyContent: 'center' }}>
-      <View style={{ width: 5, height: 5, marginTop: open ? 3 : -3, borderRightWidth: 1.5, borderBottomWidth: 1.5, borderColor: color, transform: `rotate(${open ? -135 : 45}deg)` }} />
+      <View style={{ direction: 'ltr', width: 5, height: 5, marginTop: open ? 3 : -3, borderEndWidth: 1.5, borderBottomWidth: 1.5, borderColor: color, transform: `rotate(${open ? -135 : 45}deg)` }} />
     </View>
   );
 }
@@ -218,7 +219,7 @@ function NetTile({ t, onClose, ifs }) {
       </View>
       <View onClick={() => { onClose(); wm.open('settings', { args: { section: 'network', page: 'vpn' } }); }}
         style={{ paddingHorizontal: 10, paddingVertical: 5, borderRadius: 8, backgroundColor: vpns.length ? t.accent : t.control }}>
-        <Text style={{ fontSize: 11, fontWeight: 600, color: vpns.length ? '#fff' : t.text }}>{vpns.length ? `VPN · ${vpns.length}` : 'VPN'}</Text>
+        <Text style={{ fontSize: 11, fontWeight: 600, color: vpns.length ? '#fff' : t.text }}>{vpns.length ? `${tr('shell.widgets.vpn.name')} · ${vpns.length}` : tr('shell.widgets.vpn.name')}</Text>
       </View>
     </Tile>
   );

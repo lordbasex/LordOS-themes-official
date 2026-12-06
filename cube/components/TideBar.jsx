@@ -227,7 +227,7 @@ export function TideBar({ t: t0, focused, onLaunchpad, onControlCenter, controlC
     }}>
       <View style={{ flex: 1, flexDirection: 'row', pointerEvents: 'box-none', minWidth: 0 }}>
         <Pill t={t} style={{ maxWidth: Math.round(area.w * 0.4), overflow: 'hidden' }}>
-          <PillItem t={t} label="LordOS" active={open?.name === 'logo'} anchorRef={refs.logo} onClick={() => toggle('logo', refs.logo)} onEnter={() => slide('logo', refs.logo)}>
+          <PillItem t={t} label={tr('monitor.lordos')} active={open?.name === 'logo'} anchorRef={refs.logo} onClick={() => toggle('logo', refs.logo)} onEnter={() => slide('logo', refs.logo)}>
             <View style={{ width: 16, height: 16, borderRadius: 8, backgroundColor: t.aqua, alignItems: 'center', justifyContent: 'center' }}>
               <LordOSGlyph size={11} color="#032029" />
             </View>
