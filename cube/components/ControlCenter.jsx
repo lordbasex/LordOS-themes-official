@@ -1,29 +1,21 @@
 // Control Center: mode, transparency, Do Not Disturb and Night Light, the volume and its output, the screen's brightness,
-// the network, Wi-Fi and Bluetooth, accent, wallpaper and live CPU/RAM usage. The network, Wi-Fi, Bluetooth, Do Not
+// the network, Wi-Fi and Bluetooth, accent and live CPU/RAM usage (no wallpaper: the background is the live aquarium). The network, Wi-Fi, Bluetooth, Do Not
 // Disturb, Night Light, brightness, CPU/RAM tiles and Log Out can be turned off in Settings → Desktop & Dock → Control
 // Center (issues #58 and #114, sdk/menubarmodel.js).
 // A click on a tile's name (and the line under it) opens its page in Settings, as the Wi-Fi tile always did: Dark
-// Mode, Transparency and Accent open Appearance, Sound opens Sound and Wallpaper opens Wallpaper (issue #58).
+// Mode, Transparency and Accent open Appearance and Sound opens Sound (issue #58).
 // Switch tiles (issue #114): a click anywhere on the tile turns it on or off and the tile shows which (the accent when
 // on, grey when off); its name and the › at its end open its page in Settings. Wi-Fi's (issue #192) is the accent when
 // the radio is on too, but only its round icon turns it on or off; the rest of it opens Settings → Network → Wi-Fi.
 // The panel scrolls when a short screen can't hold it all.
 import {
-  View, Text, Image, Slider, useSettings, settings, useCpuUsage, useSystemInfo, memUsedKB, formatBytes, wm, session, addListener, t as tr,
-  useSound, defaultSink, sound, NowPlayingTile, findWallpaper, wallpaperThumb, wallpaperIdFor, wallpaperPatch, screenDisplays, menuBarPrefs, SoundOutputList, useSoundOutputs, useBluetooth, setBluetoothPower,
+  View, Text, Slider, useSettings, settings, useCpuUsage, useSystemInfo, memUsedKB, formatBytes, wm, session, addListener, t as tr,
+  useSound, defaultSink, sound, NowPlayingTile, menuBarPrefs, SoundOutputList, useSoundOutputs, useBluetooth, setBluetoothPower,
   panelLeft, inBar, ScrollView, screen, nightActive, setNightManual, notifyPrefs, dndActive, useBacklight, wifiTile, wifiTileView, admin, DisclosureGlyph,
   MoonGlyph, SunGlyph, ContrastGlyph, LayersGlyph, BluetoothGlyph, SignalGlyph,
 } from '@lordos/sdk';
 import { useEffect, useRef, useState } from 'react';
 
-// Four wallpapers fit in the tile: the current one and a few from the collection (all of them are
-// in Settings → Wallpaper, which «Change Wallpaper…» opens).
-const QUICK = ['reef-dusk', 'reef-lagoon', 'lumo-celestial', 'crystal-crown', 'royal-flow'];
-function quickWallpapers(list, cur) {
-  const current = findWallpaper(list, cur);
-  const rest = QUICK.map((id) => list.find((w) => w.id === id)).filter((w) => w && w !== current);
-  return [current, ...rest].filter(Boolean).slice(0, 4);
-}
 
 // Settings on one page, the Control Center closed first
 const openSettings = (onClose, section, page) => { onClose(); wm.open('settings', { args: { section, ...(page ? { page } : null) } }); };
@@ -232,11 +224,8 @@ const inside = (inst, ref) => { for (let n = inst; n; n = n.parent) if (n === re
 const W = 340;       // (issue #114) 20 px wider than before, for a name next to each switch tile's icon
 export function ControlCenter({ t, top, onClose, area = null, at = null }) {
   const left = panelLeft(at, W, area), ay = area ? area.y : 0;
-  // several displays: the quick wallpapers are the picture of the display it opened on (sdk/wallpapers.js)
-  const wd = area && screenDisplays().length > 1 ? screenDisplays().find((d) => d.id === area.id) || null : null;
   const maxH = Math.max(240, (area ? area.h : screen.height) - top - 16);
   const [s, set] = useSettings();
-  const curWall = wallpaperIdFor(s, wd, t.defaultWallpaper);
   const p = menuBarPrefs(s);
   let ifs = [];
   try { ifs = typeof lord.net !== 'undefined' ? lord.net.interfaces() : []; } catch (e) { ifs = []; }
@@ -298,17 +287,7 @@ export function ControlCenter({ t, top, onClose, area = null, at = null }) {
             ))}
           </View>
         </Tile>
-        <Tile t={t} style={{ gap: 8 }}>
-          <TileTitle t={t} onClick={() => openSettings(onClose, 'wallpaper')}>{tr('shell.cc.wallpaper')}</TileTitle>
-          <View style={{ flexDirection: 'row', gap: 8 }}>
-            {quickWallpapers(t.wallpapers, curWall).map((w) => (
-              <View key={w.id} onClick={() => set(wd ? wallpaperPatch(s, w.id, wd) : { wallpaper: w.id })} style={{ width: 62, height: 40, borderRadius: 6, overflow: 'hidden',
-                border: curWall === w.id ? `2px solid ${t.accent}` : `1px solid ${t.separator}` }}>
-                <Image src={wallpaperThumb(w)} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-              </View>
-            ))}
-          </View>
-        </Tile>
+        {/* no wallpaper tile: Cube's desktop background is the live aquarium (theme.json "background") */}
         {p.ccSystem ? <Tile t={t} style={{ gap: 12 }}>
           <Meter t={t} label="CPU" value={cpu} detail={tr('shell.cc.cpuDetail', { pct: Math.round(cpu * 100), count: info.cores })} />
           <Meter t={t} label={tr('shell.cc.memory')} value={used} detail={tr('shell.cc.memDetail', { used: formatBytes(memUsedKB(info) * 1024), total: formatBytes(info.memTotalKB * 1024) })} />

@@ -21,6 +21,7 @@
     "cube",
     "fullscreenDesktops"
   ],
+  "background": "aquarium",
   "windowMenu": {
     "opener": [
       "menuBar",

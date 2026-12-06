@@ -9,7 +9,7 @@ import {
   useLauncherApps, launchApp, useDockEntries, dockActivate, dockMenu, dockPrefs, DOCK_LAUNCHER,
   useTrash, openTrash, emptyTrash, trashMenu, ConfirmDialog,
   DesktopWidgets, WidgetDropTarget, WidgetPicker, widgetPicker, startDeskWidgets, registerGestureActions, screenDisplays, mainDisplay, settings, Layer, PowerDialog,
-  findWallpaper, wallpaperIdFor, wallpaperSrc, MotionWallpaper, useShortcuts, AppSwitcher, openSwitcher, switcherKeys, switcherGrabs, switcherHold, cycleAppWindows, hideApp, hideOthers,
+  findWallpaper, wallpaperSrc, CubeBackground, useShortcuts, AppSwitcher, openSwitcher, switcherKeys, switcherGrabs, switcherHold, cycleAppWindows, hideApp, hideOthers,
   toggleShowDesktop, appSettingsItem, flowDesktopKeys, flowGrabs, desktopSwipe, DesktopHud, OverviewBackdrop, OverviewChrome, cubeKeys,
   openOverview, closeOverview, toggleOverview, LevelHud, useStore, notifyHistory, menuBarEveryDisplay, hasBar, displayAt, keepWindowsInWorkAreas,
   barHideMode, useHiddenBars,
@@ -189,7 +189,6 @@ function App() {
   // The desktop's own menu items (a right click on the wallpaper). With the desktop icons on, the same items go into
   // their menu, after the icons' own and before Desktop Settings… (sdk/deskicons.jsx, decision D5).
   const desktopMenu = ({ x, y }) => [
-    { label: tr('shell.desktop.wallpaper'), onClick: () => { const d = displayAt(x, y); setControl({ area: hasBar(d, every, screen.mirror) ? d : main, at: null }); } },
     { label: tr('shell.widgets.add'), onClick: () => widgetPicker.set({ display: displayAt(x, y) || main, x, y }) },
     { label: tr('shell.desktop.openLaunchpad'), onClick: () => setLaunchpad(true) },
     { label: tr('shell.desktops.overview'), onClick: () => toggleOverview() },
@@ -201,11 +200,15 @@ function App() {
   return (
     <ThemeProvider tokens={t}>
       <View style={{ width: '100%', height: '100%', ...(ga ? { backgroundColor: '#000' } : null) }}>
+        {/* Cube has no wallpaper (theme.json "background": "aquarium"): the desktop's background is the cube's own tank,
+            live, drawn by lord-server behind the windows (CubeBackground, docs/CUBE.md "The live background"). Under it,
+            the still picture of the reef in the light or dark mode: what shows without a GPU, before the first picture,
+            and what takes the desktop's clicks */}
         {!ga && all.map((d) => (
-          <Image key={d.id + ':' + d.x} src={wallpaperSrc(findWallpaper(t.wallpapers, wallpaperIdFor(s, d, t.defaultWallpaper)), d.w * (d.scale || 100) / 100, d.h * (d.scale || 100) / 100)} onContextMenu={(e) => setContext({ x: e.x, y: e.y })}
+          <Image key={d.id + ':' + d.x} src={wallpaperSrc(findWallpaper(t.wallpapers, t.defaultWallpaper), d.w * (d.scale || 100) / 100, d.h * (d.scale || 100) / 100)} onContextMenu={(e) => setContext({ x: e.x, y: e.y })}
             style={{ position: 'absolute', left: d.x, top: d.y, width: d.w, height: d.h, objectFit: 'cover' }} />
         ))}
-        {!ga && all.map((d) => <MotionWallpaper key={d.id + ':' + d.x} display={d} />)}
+        {!ga && all.map((d) => <CubeBackground key={d.id + ':' + d.x} display={d} />)}
         {/* the files of the Desktop folder, the places and the apps added to the desktop (sdk/deskicons.jsx): above the
             wallpaper and under the widgets, which they flow around; nothing is drawn when they are off for Lord Flow */}
         {!ga && all.map((d) => (
