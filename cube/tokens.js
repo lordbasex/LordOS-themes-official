@@ -18,6 +18,10 @@ export const accents = {
 const still = (id, name) => ({ id, category: 'gradients', nameKey: `shell.wallpaper.${id}`, name, src: `assets/wallpapers/${id}.jpg`, thumb: `assets/wallpapers/thumbs/${id}.jpg`,
   variants: [{ w: 1920, h: 1080, src: `assets/wallpapers/${id}.jpg` }, { w: 3840, h: 2160, src: `assets/wallpapers/${id}@3840x2160.jpg` }] });
 const reef = [still('reef-dusk', 'Reef at Dusk'), still('reef-lagoon', 'Lagoon')];
+// The picture of someone who never chose one: the reef at dusk in dark mode, the lagoon in light. It must be the theme's
+// tokens.defaultWallpaper (sdk/wallpapers.js), not only the shell's: the Overview's desktop strip, Settings → Wallpaper
+// and the Control Center ask for it there, and fell back to LordOS's own picture while the desktop showed the reef.
+export const reefWallpaper = (mode) => (mode === 'light' ? 'reef-lagoon' : 'reef-dusk');
 export const wallpapers = [...reef, ...lordosWallpapers];
 
 export const AQUA = '#3fd6e0';
@@ -33,6 +37,7 @@ export function makeTheme({ mode, accent, effects }) {
     accentName: accents[accent] ? accent : 'coral',
     accents,
     wallpapers,
+    defaultWallpaper: reefWallpaper(mode),
     effects,
     text: dark ? '#e8fbff' : '#06303a',
     textDim: dark ? 'rgba(200,236,244,0.6)' : 'rgba(6,48,58,0.6)',

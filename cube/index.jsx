@@ -30,7 +30,6 @@ import { NotificationCenter } from './components/NotificationCenter.jsx';
 import { Menu, menuHasKeys } from './components/Menu.jsx';
 
 // Cube's own still while the person never chose a picture: the reef at dusk in dark mode, the lagoon in light
-const reefWallpaper = (mode) => (mode === 'light' ? 'reef-lagoon' : 'reef-dusk');
 
 const MENU_H = BAR_H;
 // The reef's defaults (the SDK's Dock list; the launcher is the shell button, so it isn't a bubble; the Trash is last).
@@ -203,7 +202,7 @@ function App() {
     <ThemeProvider tokens={t}>
       <View style={{ width: '100%', height: '100%', ...(ga ? { backgroundColor: '#000' } : null) }}>
         {!ga && all.map((d) => (
-          <Image key={d.id + ':' + d.x} src={wallpaperSrc(findWallpaper(t.wallpapers, wallpaperIdFor(s, d, reefWallpaper(t.mode))), d.w * (d.scale || 100) / 100, d.h * (d.scale || 100) / 100)} onContextMenu={(e) => setContext({ x: e.x, y: e.y })}
+          <Image key={d.id + ':' + d.x} src={wallpaperSrc(findWallpaper(t.wallpapers, wallpaperIdFor(s, d, t.defaultWallpaper)), d.w * (d.scale || 100) / 100, d.h * (d.scale || 100) / 100)} onContextMenu={(e) => setContext({ x: e.x, y: e.y })}
             style={{ position: 'absolute', left: d.x, top: d.y, width: d.w, height: d.h, objectFit: 'cover' }} />
         ))}
         {!ga && all.map((d) => <MotionWallpaper key={d.id + ':' + d.x} display={d} />)}

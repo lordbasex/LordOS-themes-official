@@ -18,7 +18,7 @@ import { useEffect, useRef, useState } from 'react';
 
 // Four wallpapers fit in the tile: the current one and a few from the collection (all of them are
 // in Settings → Wallpaper, which «Change Wallpaper…» opens).
-const QUICK = ['lumo-celestial', 'crystal-crown', 'royal-flow', 'event-horizon', 'aurora'];
+const QUICK = ['reef-dusk', 'reef-lagoon', 'lumo-celestial', 'crystal-crown', 'royal-flow'];
 function quickWallpapers(list, cur) {
   const current = findWallpaper(list, cur);
   const rest = QUICK.map((id) => list.find((w) => w.id === id)).filter((w) => w && w !== current);
@@ -236,7 +236,7 @@ export function ControlCenter({ t, top, onClose, area = null, at = null }) {
   const wd = area && screenDisplays().length > 1 ? screenDisplays().find((d) => d.id === area.id) || null : null;
   const maxH = Math.max(240, (area ? area.h : screen.height) - top - 16);
   const [s, set] = useSettings();
-  const curWall = wallpaperIdFor(s, wd);
+  const curWall = wallpaperIdFor(s, wd, t.defaultWallpaper);
   const p = menuBarPrefs(s);
   let ifs = [];
   try { ifs = typeof lord.net !== 'undefined' ? lord.net.interfaces() : []; } catch (e) { ifs = []; }

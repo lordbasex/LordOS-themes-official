@@ -1193,8 +1193,8 @@
     },
     {
      "path": "components/ControlCenter.jsx",
-     "size": 20693,
-     "sha256": "dd0e2f022a97435fafdd89184a6f29c8ed388bea9e824eb56b3700094d377798"
+     "size": 20714,
+     "sha256": "fcf2a2215abdde337a4304b95b8c8bfe38c819936472005b1d3a862c49707c3d"
     },
     {
      "path": "components/Launcher.jsx",
@@ -1228,8 +1228,8 @@
     },
     {
      "path": "index.jsx",
-     "size": 19021,
-     "sha256": "96210a97dd712de871f55514d55ec3d42f1e86e40627e75da80fbb705b230a79"
+     "size": 18936,
+     "sha256": "fa6c4b2fb0366d872fc859b1e1285f278e27514087764e01fc51d6d791757835"
     },
     {
      "path": "theme.json",
@@ -1238,8 +1238,8 @@
     },
     {
      "path": "tokens.js",
-     "size": 3393,
-     "sha256": "2948af3154372cce0210c4c3af861fb5a53d9f5d19b0ff761b5a1db207a171a5"
+     "size": 3887,
+     "sha256": "e77d178e40de4671bebb7d2f6cb9c8a0cdf0ef69ea9278b41bc5e3ea481fdcd4"
     }
    ],
    "docs": [
