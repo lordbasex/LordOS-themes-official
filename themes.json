@@ -8,6 +8,8 @@
     { "id": "workspaces", "folder": "workspaces", "version": "0.8.9.6.3", "minLordOS": "0.8.9.6.2", "verified": true, "official": true,
       "captions": { "dark": "Dark mode: its own wallpaper, Settings → Appearance and the Calculator", "light": "Light mode: its own wallpaper, Settings → Appearance and the Calculator" } },
     { "id": "luna", "folder": "luna", "version": "0.8.9.6.3", "minLordOS": "0.8.9.6.2", "verified": true, "official": true,
+      "captions": { "dark": "Dark mode: its own wallpaper, Settings → Appearance and the Calculator", "light": "Light mode: its own wallpaper, Settings → Appearance and the Calculator" } },
+    { "id": "cube", "folder": "cube", "version": "0.8.10", "minLordOS": "0.8.10.1", "verified": false, "official": true,
       "captions": { "dark": "Dark mode: its own wallpaper, Settings → Appearance and the Calculator", "light": "Light mode: its own wallpaper, Settings → Appearance and the Calculator" } }
   ]
 }

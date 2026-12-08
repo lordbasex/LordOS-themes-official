@@ -1,0 +1,218 @@
+{
+  "categories": ["minimal"],
+  "sketch": ["pills","dock"],
+  "description": {
+    "en": "Desktops on a 3D glass cube with a reef inside: turn it to change desktop. Three floating glass pills on top and a reef of apps below.",
+    "es": "Escritorios sobre un cubo de vidrio en 3D con un arrecife adentro: lo girás para cambiar de escritorio. Tres píldoras de vidrio flotantes arriba y un arrecife de apps abajo.",
+    "pt": "Áreas de trabalho num cubo de vidro 3D com um recife dentro: gire para mudar de área. Três pílulas de vidro flutuantes em cima e um recife de apps embaixo.",
+    "fr": "Des bureaux sur un cube de verre 3D avec un récif à l'intérieur : tournez-le pour changer de bureau. Trois pastilles de verre flottantes en haut et un récif d'apps en bas.",
+    "it": "Scrivanie su un cubo di vetro 3D con una barriera corallina dentro: ruotalo per cambiare scrivania. Tre pillole di vetro fluttuanti in alto e una barriera di app in basso.",
+    "lt": "Darbalaukiai ant 3D stiklinio kubo su rifu viduje: pasukite jį, kad pakeistumėte darbalaukį. Trys plaukiojančios stiklinės piliulės viršuje ir programų rifas apačioje.",
+    "id": "Desktop di atas kubus kaca 3D dengan terumbu di dalamnya: putar untuk berganti desktop. Tiga kapsul kaca mengambang di atas dan terumbu aplikasi di bawah.",
+    "ja": "リーフが泳ぐ 3D ガラスキューブの上のデスクトップ。回してデスクトップを切り替えます。上に浮かぶ 3 つのガラスのピル、下にアプリのリーフ。",
+    "de": "Schreibtische auf einem 3D-Glaswürfel mit einem Riff darin: Drehen Sie ihn, um den Schreibtisch zu wechseln. Oben drei schwebende Glaspillen, unten ein Riff aus Apps.",
+    "hi": "अंदर प्रवाल भित्ति वाले 3D काँच के क्यूब पर डेस्कटॉप: डेस्कटॉप बदलने के लिए इसे घुमाएँ। ऊपर तीन तैरती काँच की गोलियाँ और नीचे ऐप्स की भित्ति।",
+    "ms": "Desktop di atas kiub kaca 3D dengan terumbu di dalamnya: putarkan untuk menukar desktop. Tiga kapsul kaca terapung di atas dan terumbu aplikasi di bawah.",
+    "bn": "ভেতরে প্রবালপ্রাচীরসহ 3D কাচের কিউবে ডেস্কটপ: ডেস্কটপ বদলাতে এটি ঘোরান। উপরে তিনটি ভাসমান কাচের পিল আর নিচে অ্যাপের প্রবালপ্রাচীর।",
+    "zh-Hans": "桌面位于内有珊瑚礁的 3D 玻璃立方体上：转动它即可切换桌面。顶部三颗漂浮的玻璃胶囊，底部一片应用珊瑚礁。",
+    "zh-Hant": "桌面位於內有珊瑚礁的 3D 玻璃立方體上：轉動它即可切換桌面。頂部三顆漂浮的玻璃膠囊，底部一片 App 珊瑚礁。",
+    "uk": "Робочі столи на скляному 3D-кубі з рифом усередині: поверніть його, щоб змінити стіл. Угорі три ширяючі скляні капсули, унизу риф програм.",
+    "pl": "Pulpity na szklanej kostce 3D z rafą w środku: obróć ją, aby zmienić pulpit. Na górze trzy pływające szklane pigułki, na dole rafa aplikacji.",
+    "ar": "أسطح مكتب على مكعب زجاجي ثلاثي الأبعاد تسبح فيه الشعاب: أدره لتغيير سطح المكتب. ثلاث كبسولات زجاجية عائمة في الأعلى وشعاب من التطبيقات في الأسفل.",
+    "vi": "Màn hình nền trên một khối kính 3D có rạn san hô bên trong: xoay nó để đổi màn hình nền. Ba viên kính nổi ở trên và một rạn ứng dụng ở dưới.",
+    "sv": "Skrivbord på en 3D-glaskub med ett rev inuti: vrid den för att byta skrivbord. Tre svävande glaspiller överst och ett rev av appar nederst.",
+    "el": "Επιφάνειες εργασίας σε γυάλινο κύβο 3D με ύφαλο μέσα: γυρίστε τον για να αλλάξετε επιφάνεια. Τρεις αιωρούμενες γυάλινες κάψουλες πάνω και ένας ύφαλος εφαρμογών κάτω.",
+    "nl": "Bureaubladen op een 3D-glazen kubus met een rif erin: draai hem om van bureaublad te wisselen. Bovenaan drie zwevende glazen pillen, onderaan een rif van apps.",
+    "tr": "İçinde resif olan 3B cam bir küp üzerinde masaüstleri: masaüstünü değiştirmek için çevirin. Üstte üç yüzen cam kapsül, altta bir uygulama resifi.",
+    "hu": "Asztalok egy 3D-s üvegkockán, benne zátonnyal: forgassa el az asztalváltáshoz. Fent három lebegő üvegpirula, lent az alkalmazások zátonya.",
+    "fa": "میزکارها روی یک مکعب شیشه‌ای سه‌بعدی با صخره‌ای مرجانی درونش: بچرخانید تا میزکار عوض شود. سه قرص شیشه‌ای شناور در بالا و صخره‌ای از برنامه‌ها در پایین.",
+    "ru": "Рабочие столы на стеклянном 3D-кубе с рифом внутри: поверните его, чтобы сменить стол. Сверху три парящие стеклянные капсулы, снизу риф приложений.",
+    "ro": "Birouri pe un cub de sticlă 3D cu un recif înăuntru: rotiți-l pentru a schimba biroul. Sus trei pastile de sticlă plutitoare, jos un recif de aplicații.",
+    "fi": "Työpöydät 3D-lasikuutiolla, jonka sisällä on riutta: käännä sitä vaihtaaksesi työpöytää. Ylhäällä kolme leijuvaa lasipilleriä, alhaalla sovellusten riutta.",
+    "ur": "اندر مرجانی چٹان والے تھری ڈی شیشے کے مکعب پر ڈیسک ٹاپ: ڈیسک ٹاپ بدلنے کے لیے اسے گھمائیں۔ اوپر تین تیرتی شیشے کی گولیاں اور نیچے ایپس کی چٹان۔",
+    "bg": "Работни плотове върху стъклен 3D куб с риф вътре: завъртете го, за да смените плота. Горе три плаващи стъклени хапчета, долу риф от приложения.",
+    "ko": "안에 산호초가 있는 3D 유리 큐브 위의 데스크톱: 돌려서 데스크톱을 바꾸세요. 위에는 떠 있는 유리 알약 세 개, 아래에는 앱의 산호초.",
+    "th": "เดสก์ท็อปบนลูกบาศก์แก้ว 3 มิติที่มีแนวปะการังข้างใน หมุนเพื่อเปลี่ยนเดสก์ท็อป ด้านบนมีแคปซูลแก้วลอยสามอัน ด้านล่างเป็นแนวปะการังของแอป",
+    "az": "İçində rif olan 3D şüşə kub üzərində iş masaları: iş masasını dəyişmək üçün onu fırladın. Yuxarıda üç üzən şüşə kapsul, aşağıda tətbiqlər rifi.",
+    "ca": "Escriptoris sobre un cub de vidre 3D amb un escull a dins: gira'l per canviar d'escriptori. Tres píndoles de vidre flotants a dalt i un escull d'apps a baix.",
+    "fil": "Mga desktop sa isang 3D na salaming cube na may bahura sa loob: iikot ito para magpalit ng desktop. Tatlong lumulutang na salaming pill sa itaas at isang bahura ng apps sa ibaba.",
+    "sw": "Maeneo-kazi juu ya mchemraba wa kioo wa 3D wenye mwamba ndani: uzungushe kubadilisha eneo-kazi. Juu vidonge vitatu vya kioo vinavyoelea na chini mwamba wa programu."
+  },
+  "points": {
+    "en": [
+      "Desktops on a turning 3D glass cube, with fish inside",
+      "Three floating pills: the app, one square per desktop, status and clock",
+      "A shell for every app and an arc of your favourites"
+    ],
+    "es": [
+      "Escritorios sobre un cubo de vidrio 3D que gira, con peces adentro",
+      "Tres píldoras flotantes: la app, un cuadrado por escritorio, estado y reloj",
+      "Una caracola con todas las apps y un arco con tus favoritas"
+    ],
+    "pt": [
+      "Áreas de trabalho num cubo de vidro 3D que gira, com peixes dentro",
+      "Três pílulas flutuantes: o app, um quadrado por área, status e relógio",
+      "Uma concha com todos os apps e um arco com os seus favoritos"
+    ],
+    "fr": [
+      "Des bureaux sur un cube de verre 3D qui tourne, avec des poissons dedans",
+      "Trois pastilles flottantes : l'app, un carré par bureau, l'état et l'heure",
+      "Un coquillage pour toutes les apps et un arc de vos favorites"
+    ],
+    "it": [
+      "Scrivanie su un cubo di vetro 3D che ruota, con i pesci dentro",
+      "Tre pillole fluttuanti: l'app, un quadrato per scrivania, stato e ora",
+      "Una conchiglia per tutte le app e un arco delle tue preferite"
+    ],
+    "lt": [
+      "Darbalaukiai ant besisukančio 3D stiklinio kubo su žuvimis viduje",
+      "Trys plaukiojančios piliulės: programa, po kvadratą darbalaukiui, būsena ir laikrodis",
+      "Kriauklė visoms programoms ir mėgstamiausių lankas"
+    ],
+    "id": [
+      "Desktop di atas kubus kaca 3D yang berputar, dengan ikan di dalamnya",
+      "Tiga kapsul mengambang: aplikasi, satu kotak per desktop, status dan jam",
+      "Kerang untuk semua aplikasi dan lengkung aplikasi favorit Anda"
+    ],
+    "ja": [
+      "魚が泳ぐ、回転する 3D ガラスキューブ上のデスクトップ",
+      "浮かぶ 3 つのピル: アプリ、デスクトップごとの四角、状態と時計",
+      "すべてのアプリを開く貝殻と、お気に入りのアーチ"
+    ],
+    "de": [
+      "Schreibtische auf einem drehbaren 3D-Glaswürfel, mit Fischen darin",
+      "Drei schwebende Pillen: die App, ein Quadrat pro Schreibtisch, Status und Uhr",
+      "Eine Muschel für alle Apps und ein Bogen mit Ihren Favoriten"
+    ],
+    "hi": [
+      "घूमते 3D काँच के क्यूब पर डेस्कटॉप, अंदर मछलियों के साथ",
+      "तीन तैरती गोलियाँ: ऐप, हर डेस्कटॉप का एक वर्ग, स्थिति और घड़ी",
+      "सभी ऐप्स के लिए एक सीप और पसंदीदा ऐप्स का एक चाप"
+    ],
+    "ms": [
+      "Desktop di atas kiub kaca 3D yang berputar, dengan ikan di dalamnya",
+      "Tiga kapsul terapung: aplikasi, satu petak bagi setiap desktop, status dan jam",
+      "Cengkerang untuk semua aplikasi dan lengkung kegemaran anda"
+    ],
+    "bn": [
+      "ঘূর্ণায়মান 3D কাচের কিউবে ডেস্কটপ, ভেতরে মাছ",
+      "তিনটি ভাসমান পিল: অ্যাপ, প্রতি ডেস্কটপে একটি বর্গ, অবস্থা ও ঘড়ি",
+      "সব অ্যাপের জন্য একটি শামুক আর প্রিয় অ্যাপের একটি বৃত্তচাপ"
+    ],
+    "zh-Hans": [
+      "桌面在旋转的 3D 玻璃立方体上，里面有鱼在游",
+      "三颗漂浮胶囊：应用、每个桌面一个方块、状态和时钟",
+      "一枚贝壳打开所有应用，一道弧线放着你的常用应用"
+    ],
+    "zh-Hant": [
+      "桌面在旋轉的 3D 玻璃立方體上，裡面有魚在游",
+      "三顆漂浮膠囊：App、每個桌面一個方塊、狀態和時鐘",
+      "一枚貝殼打開所有 App，一道弧線放著你的常用 App"
+    ],
+    "uk": [
+      "Робочі столи на скляному 3D-кубі, що обертається, з рибами всередині",
+      "Три ширяючі капсули: програма, квадрат для кожного столу, стан і годинник",
+      "Мушля для всіх програм і дуга улюблених"
+    ],
+    "pl": [
+      "Pulpity na obracającej się szklanej kostce 3D, z rybami w środku",
+      "Trzy pływające pigułki: aplikacja, kwadrat na każdy pulpit, stan i zegar",
+      "Muszla ze wszystkimi aplikacjami i łuk ulubionych"
+    ],
+    "ar": [
+      "أسطح مكتب على مكعب زجاجي ثلاثي الأبعاد يدور، والأسماك داخله",
+      "ثلاث كبسولات عائمة: التطبيق، ومربع لكل سطح مكتب، والحالة والساعة",
+      "صدفة لكل التطبيقات وقوس لتطبيقاتك المفضلة"
+    ],
+    "vi": [
+      "Màn hình nền trên khối kính 3D xoay được, có cá bên trong",
+      "Ba viên nổi: ứng dụng, mỗi màn hình nền một ô vuông, trạng thái và đồng hồ",
+      "Một vỏ sò cho mọi ứng dụng và một vòng cung ứng dụng yêu thích"
+    ],
+    "sv": [
+      "Skrivbord på en snurrande 3D-glaskub, med fiskar inuti",
+      "Tre svävande piller: appen, en ruta per skrivbord, status och klocka",
+      "Ett snäckskal för alla appar och en båge med dina favoriter"
+    ],
+    "el": [
+      "Επιφάνειες εργασίας σε γυάλινο κύβο 3D που γυρίζει, με ψάρια μέσα",
+      "Τρεις αιωρούμενες κάψουλες: η εφαρμογή, ένα τετράγωνο ανά επιφάνεια, κατάσταση και ρολόι",
+      "Ένα κοχύλι για όλες τις εφαρμογές και ένα τόξο με τις αγαπημένες σας"
+    ],
+    "nl": [
+      "Bureaubladen op een draaiende 3D-glazen kubus, met vissen erin",
+      "Drie zwevende pillen: de app, een vierkant per bureaublad, status en klok",
+      "Een schelp voor alle apps en een boog met je favorieten"
+    ],
+    "tr": [
+      "Dönen 3B cam küp üzerinde masaüstleri, içinde balıklar",
+      "Üç yüzen kapsül: uygulama, her masaüstü için bir kare, durum ve saat",
+      "Tüm uygulamalar için bir deniz kabuğu ve favorilerinizden bir yay"
+    ],
+    "hu": [
+      "Asztalok egy forgó 3D-s üvegkockán, benne halakkal",
+      "Három lebegő pirula: az alkalmazás, asztalonként egy négyzet, állapot és óra",
+      "Egy kagyló az összes alkalmazáshoz és a kedvencek íve"
+    ],
+    "fa": [
+      "میزکارها روی مکعب شیشه‌ای سه‌بعدیِ چرخان، با ماهی‌هایی درونش",
+      "سه قرص شناور: برنامه، یک مربع برای هر میزکار، وضعیت و ساعت",
+      "صدفی برای همهٔ برنامه‌ها و کمانی از برنامه‌های محبوب شما"
+    ],
+    "ru": [
+      "Рабочие столы на вращающемся стеклянном 3D-кубе, с рыбами внутри",
+      "Три парящие капсулы: приложение, квадрат на каждый стол, состояние и часы",
+      "Ракушка со всеми приложениями и дуга избранных"
+    ],
+    "ro": [
+      "Birouri pe un cub de sticlă 3D care se rotește, cu pești înăuntru",
+      "Trei pastile plutitoare: aplicația, un pătrat pentru fiecare birou, starea și ceasul",
+      "O scoică pentru toate aplicațiile și un arc cu preferatele"
+    ],
+    "fi": [
+      "Työpöydät pyörivällä 3D-lasikuutiolla, sisällä kaloja",
+      "Kolme leijuvaa pilleriä: sovellus, ruutu kullekin työpöydälle, tila ja kello",
+      "Simpukka kaikille sovelluksille ja suosikkien kaari"
+    ],
+    "ur": [
+      "گھومتے تھری ڈی شیشے کے مکعب پر ڈیسک ٹاپ، اندر مچھلیوں کے ساتھ",
+      "تین تیرتی گولیاں: ایپ، ہر ڈیسک ٹاپ کا ایک مربع، حالت اور گھڑی",
+      "تمام ایپس کے لیے ایک سیپی اور پسندیدہ ایپس کی ایک قوس"
+    ],
+    "bg": [
+      "Работни плотове върху въртящ се стъклен 3D куб, с риби вътре",
+      "Три плаващи хапчета: приложението, квадрат за всеки плот, състояние и часовник",
+      "Мида за всички приложения и дъга с любимите ви"
+    ],
+    "ko": [
+      "물고기가 헤엄치는, 회전하는 3D 유리 큐브 위의 데스크톱",
+      "떠 있는 알약 세 개: 앱, 데스크톱마다 사각형 하나, 상태와 시계",
+      "모든 앱을 여는 조개껍데기와 즐겨 찾는 앱의 호"
+    ],
+    "th": [
+      "เดสก์ท็อปบนลูกบาศก์แก้ว 3 มิติที่หมุนได้ มีปลาว่ายอยู่ข้างใน",
+      "แคปซูลลอยสามอัน: แอป ช่องสี่เหลี่ยมหนึ่งช่องต่อเดสก์ท็อป สถานะและนาฬิกา",
+      "เปลือกหอยสำหรับทุกแอปและแนวโค้งของแอปโปรด"
+    ],
+    "az": [
+      "Fırlanan 3D şüşə kub üzərində iş masaları, içində balıqlar",
+      "Üç üzən kapsul: tətbiq, hər iş masası üçün bir kvadrat, vəziyyət və saat",
+      "Bütün tətbiqlər üçün balıqqulağı və sevimlilərinizin qövsü"
+    ],
+    "ca": [
+      "Escriptoris sobre un cub de vidre 3D que gira, amb peixos a dins",
+      "Tres píndoles flotants: l'app, un quadrat per escriptori, l'estat i el rellotge",
+      "Una petxina per a totes les apps i un arc amb les teves preferides"
+    ],
+    "fil": [
+      "Mga desktop sa umiikot na 3D na salaming cube, may isda sa loob",
+      "Tatlong lumulutang na pill: ang app, isang parisukat bawat desktop, status at orasan",
+      "Isang kabibe para sa lahat ng apps at isang arko ng mga paborito mo"
+    ],
+    "sw": [
+      "Maeneo-kazi juu ya mchemraba wa kioo wa 3D unaozunguka, wenye samaki ndani",
+      "Vidonge vitatu vinavyoelea: programu, mraba mmoja kwa kila eneo-kazi, hali na saa",
+      "Kombe kwa programu zote na tao la programu unazopenda"
+    ]
+  }
+}
