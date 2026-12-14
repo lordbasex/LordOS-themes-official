@@ -37,5 +37,14 @@ yes('flow, cube: Control Center\'s Log Out is final', ['flow', 'cube'].every((d)
 yes('classic, workspaces: Search\'s result rows carry the result\'s final', /final=\{it\.final\}/.test(src('classic/components/StartMenu.jsx')) && /handsFinal=\{final === true \? true : undefined\}/.test(src('classic/components/StartMenu.jsx'))
   && /handsFinal=\{it\.final === true \? true : undefined\}/.test(src('workspaces/components/Search.jsx')));
 for (const d of ['flow', 'cube', 'classic']) yes(`${d}: Menu.jsx puts a row's final on its node`, /handsFinal=\{(it|item)\.final === true \? true : undefined\}/.test(src(`${d}/components/Menu.jsx`)));
+// Enter in a launcher or a search runs the lit row, which no key could be asked for: the surface says which row that
+// is (handsSelected) and lord-server asks it before an agent's Enter (a final result, "Log out", is refused; a surface
+// that lights no row is refused whole).
+for (const [f, name] of [['flow/components/Launchpad.jsx', 'Flow\'s launcher'], ['cube/components/Launcher.jsx', 'Cube\'s launcher']]) {
+  yes(`${name}: Enter opens the first app, and that app's tile is the lit one`, /onSubmit=\{\(\) => list\[0\] && open\(list\[0\]\.id\)\}/.test(src(f)) && /handsSelected=\{!!list\[0\] && list\[0\]\.id === a\.id\}/.test(src(f)));
+}
+yes('Classic\'s start menu: the selected row and group are lit', (src('classic/components/StartMenu.jsx').match(/handsSelected=\{!!selected\}/g) || []).length === 2);
+yes('Workspaces\' Search: the selected result and app are lit', (src('workspaces/components/Search.jsx').match(/handsSelected=\{!!selected\}/g) || []).length === 2);
+yes('Luna\'s start menu has no search field (nothing for Enter to run)', !/TextInput|SearchField/.test(src('luna/components/StartMenu.jsx')));
 console.log(`session-rows-test: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
