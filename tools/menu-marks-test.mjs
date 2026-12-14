@@ -76,5 +76,18 @@ for (const folder of ['flow', 'cube', 'classic']) {
   }
   for (const f of ['terminal.jsx', 'editor.jsx']) yes(`luna skin: ${f} uses the same marked menu`, /import \{ ContextMenu \} from '\.\/files\.jsx';/.test(fs.readFileSync(path.join(root, 'luna', 'skins', f), 'utf8')));
 }
+// (follow-up) the menu bar's menus of the focused window carry that window (handsWin): Hands records a click in them as
+// the app's, not the shell's; the LordOS menu stays the shell's
+for (const [menu, bar] of [['flow/components/Menu.jsx', 'flow/components/MenuBar.jsx'], ['cube/components/Menu.jsx', 'cube/components/TideBar.jsx']]) {
+  const m = fs.readFileSync(path.join(root, menu), 'utf8'), b = fs.readFileSync(path.join(root, bar), 'utf8');
+  yes(`${menu}: the menu box carries its window`, /<View ref=\{ref\} handsPopup handsWin=\{typeof win === 'string' && win \? win : undefined\}/.test(m));
+  yes(`${bar}: an app's menus pass the focused window, the LordOS menu none`, /win=\{open\.name !== 'logo' && focused \? focused : undefined\}/.test(b));
+}
+// (follow-up) Luna's menu: the pointer and the keyboard light one row, the active one
+{
+  const m = fs.readFileSync(path.join(root, 'luna', 'skins', 'files.jsx'), 'utf8');
+  yes('luna skin: one lit row when the keyboard drives the menu', /const lit = \(steered \? active : hover \|\| active\) && !it\.disabled;/.test(m)
+    && /sub && \(steered \? subOpen \|\| \(active && hover\) : hover \|\| subOpen\)/.test(m));
+}
 console.log(`menu-marks-test: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
