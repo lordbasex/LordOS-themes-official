@@ -61,7 +61,7 @@ for (const folder of ['flow', 'cube', 'classic']) {
   yes('luna skin: the share row is never', rowDeny({ label: 'Share', handsDeny: 'never' }) === 'never' && holdsPersonRow([{ final: true }]) && !holdsPersonRow([{ label: 'Open' }]));
   // (K-1) the keyboard: the menu holds the keys, and its Enter never chooses a person's row for an agent
   yes('luna skin: the menu holds the keys while open', /takeTextFocus\(tok, onKey\)/.test(m) && /releaseTextFocus\(tok\)/.test(m));
-  yes('luna skin: Enter skips a person\'s row for an agent', /if \(\(rowDeny\(it\) !== undefined \|\| rowFinal\(it\) !== undefined\) && agentKey\(\)\) return true;/.test(m));
+  yes('luna skin: Enter skips a person\'s row for an agent', /if \(\(rowDeny\(it\) !== undefined \|\| rowFinal\(it\) !== undefined\) && agentKey\(\)\) \{[\s\S]{0,300}?lord\.hands\.refuseInput\([\s\S]{0,120}?return true;\s*\}/.test(m));
   const k1 = m.indexOf('const keyRow = '), k2 = m.indexOf('const agentKey = ');
   const { keyRow, stepRow } = new Function(`${m.slice(k1, k2)}; return { keyRow, stepRow };`)();
   const L = [{ label: 'a' }, '-', { header: 'h' }, { label: 'b', disabled: true }, { label: 'c' }];
