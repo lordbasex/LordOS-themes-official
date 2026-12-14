@@ -20,8 +20,9 @@ const src = (f) => readFileSync(path.join(root, f), 'utf8');
 
 const offers = ['flow', 'cube', 'classic', 'luna', 'workspaces'].flatMap((d) => walk(d))
   .flatMap((f) => src(f).split('\n').map((l, i) => [f, i + 1, l]))
-  .filter(([, , l]) => /session\.(quit|restart|shutdown|suspend)\(\)/.test(l) && !/^\s*(\/\/|\*|\{\/\*)/.test(l));
-yes(`the themes offer them (${offers.length} places)`, offers.length >= 14);
+  .filter(([, , l]) => /session\.(quit|restart|shutdown|suspend|lock|switchUser)\(\)/.test(l) && !/^\s*(\/\/|\*|\{\/\*)/.test(l));
+// (QA Round 7 review) Lock and Switch user too: locking is final in Search (HL-2), and so in every menu that offers it
+yes(`the themes offer them (${offers.length} places)`, offers.length >= 21);
 for (const [f, n, l] of offers) {
   const foot = f === 'luna/components/StartMenu.jsx' && /<FootButton /.test(l);
   yes(`${f}:${n} is final`, foot || /final: true/.test(l) || /handsFinal/.test(l));
@@ -36,7 +37,7 @@ yes('classic: the power menu keeps final when it wraps its rows', /powerItems\.m
 yes('flow, cube: Control Center\'s Log Out is final', ['flow', 'cube'].every((d) => /<View handsFinal onClick=\{\(\) => session\.quit\(\)\}>/.test(src(`${d}/components/ControlCenter.jsx`))));
 yes('classic, workspaces: Search\'s result rows carry the result\'s final', /final=\{it\.final\}/.test(src('classic/components/StartMenu.jsx')) && /handsFinal=\{final === true \? true : undefined\}/.test(src('classic/components/StartMenu.jsx'))
   && /handsFinal=\{it\.final === true \? true : undefined\}/.test(src('workspaces/components/Search.jsx')));
-for (const d of ['flow', 'cube', 'classic']) yes(`${d}: Menu.jsx puts a row's final on its node`, /handsFinal=\{(it|item)\.final === true \? true : undefined\}/.test(src(`${d}/components/Menu.jsx`)));
+for (const d of ['flow', 'cube', 'classic']) yes(`${d}: Menu.jsx puts a row's final on its node`, /handsFinal=\{rowFinal\((it|item)\)\}/.test(src(`${d}/components/Menu.jsx`)));
 // Enter in a launcher or a search runs the lit row, which no key could be asked for: the surface says which row that
 // is (handsSelected) and lord-server asks it before an agent's Enter (a final result, "Log out", is refused; a surface
 // that lights no row is refused whole).

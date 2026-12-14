@@ -345,6 +345,8 @@ export function ContextMenu({ model }) {
       const { items, active: a0, sub: s, close } = ref.current;
       const rtl = direction() === 'rtl';
       const fwd = rtl ? 'ArrowLeft' : 'ArrowRight', back = rtl ? 'ArrowRight' : 'ArrowLeft';
+      // the items changed under an open submenu (the model is new): back to the menu itself
+      if (s && !Array.isArray(items[s.row]?.submenu)) { setSub(null); return true; }
       const list = s ? items[s.row].submenu : items, a = s ? s.active : a0;
       const set = (i) => { if (i < 0) return; if (s) setSub({ ...s, active: i }); else setActive(i); };
       const it = list[a];
