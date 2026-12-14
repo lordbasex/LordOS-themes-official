@@ -62,6 +62,13 @@ for (const folder of ['flow', 'cube', 'classic']) {
   const L = [{ label: 'a' }, '-', { header: 'h' }, { label: 'b', disabled: true }, { label: 'c' }];
   yes('luna skin: ↓ skips separators, headers and disabled rows, and wraps', stepRow(L, -1, 1) === 0 && stepRow(L, 0, 1) === 4 && stepRow(L, 4, 1) === 0 && stepRow(L, 0, -1) === 4 && stepRow(L, -1, -1) === 4);
   yes('luna skin: a menu of nothing to stop on', stepRow(['-', { header: 'x' }], -1, 1) === -1 && !keyRow('-'));
+  {
+    const a1 = m.indexOf('const agentKey = '), a2 = m.indexOf('\n', a1);
+    const probe = (lord) => new Function('lord', `${m.slice(a1, a2)}; return agentKey();`)(lord);
+    yes('luna skin: agentKey fails closed', probe(undefined) === true && probe({}) === true && probe({ hands: {} }) === true
+      && probe({ hands: { injecting: () => { throw new Error('x'); } } }) === true && probe({ hands: { injecting: () => true } }) === true
+      && probe({ hands: { injecting: () => false } }) === false);
+  }
   for (const f of ['terminal.jsx', 'editor.jsx']) yes(`luna skin: ${f} uses the same marked menu`, /import \{ ContextMenu \} from '\.\/files\.jsx';/.test(fs.readFileSync(path.join(root, 'luna', 'skins', f), 'utf8')));
 }
 console.log(`menu-marks-test: ${pass} passed, ${fail} failed`);

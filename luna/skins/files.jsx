@@ -320,7 +320,9 @@ const stepRow = (list, from, d) => {
   for (let k = 1; k <= n; k++) { const i = (((from < 0 ? (d > 0 ? -1 : 0) : from) + d * k) % n + n) % n; if (keyRow(list[i])) return i; }
   return -1;
 };
-const agentKey = () => { try { return typeof lord !== 'undefined' && !!lord.hands?.injecting?.(); } catch (e) { return false; } };
+// fail closed: a LordOS that can't say whose key it is (no lord.hands.injecting, or it throws) counts as an agent's here,
+// so a person's row is chosen by a click only there (lord-server refuses the agent's key first; this is the second check)
+const agentKey = () => { try { return typeof lord?.hands?.injecting !== 'function' || lord.hands.injecting() !== false; } catch (e) { return true; } };
 
 // The keyboard (LordOS QA Round 7, K-1): ↑/↓ move (and wrap, skipping separators, headers and disabled rows), Home/End
 // jump, Enter or Space choose, → (← in Arabic and Hebrew) opens a submenu and ← closes it, Escape closes one level.
