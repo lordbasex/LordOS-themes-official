@@ -99,10 +99,11 @@ function PaneBox({ t, font, title, children, first }) {
   );
 }
 
-function Task({ t, font, icon, label, onClick }) {
+// final: a task only the person does (Empty Trash): an AI agent's click on it is refused by LordOS Hands, with a reason
+function Task({ t, font, icon, label, onClick, final }) {
   const [hover, setHover] = useState(false);
   return (
-    <View onClick={onClick} onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} style={{ flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 18 }}>
+    <View onClick={onClick} handsFinal={final === true ? true : undefined} onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} style={{ flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 18 }}>
       <View style={{ width: 16, alignItems: 'center' }}>{icon}</View>
       <View style={{ flexShrink: 1 }}>
         <Text style={{ fontSize: 12, color: hover ? t.accent : t.paneLink, textAlign: 'start', ...fontOf(font) }}>{label}</Text>
@@ -128,7 +129,7 @@ export function TaskPane({ model }) {
       <ScrollView style={{ flex: 1 }}>
         <View style={{ paddingBottom: 14 }}>
           <PaneBox t={t} font={font} first title={tr('files.skin.tasks')}>
-            {model.location.type === 'trash' ? <Task t={t} font={font} icon={dot('#c8302a')} label={tr('files.menu.emptyTrash')} onClick={a.emptyTrash} /> : null}
+            {model.location.type === 'trash' ? <Task t={t} font={font} icon={dot('#c8302a')} label={tr('files.menu.emptyTrash')} onClick={a.emptyTrash} final /> : null}
             {w ? <Task t={t} font={font} icon={<Folder size={16} />} label={tr('files.menu.newFolder')} onClick={a.newFolder} /> : null}
             {any ? <Task t={t} font={font} icon={dot('#3a74c9')} label={tr('files.menu.open')} onClick={a.openSelection} /> : null}
             {one && w ? <Task t={t} font={font} icon={dot('#e0a020')} label={tr('files.menu.rename')} onClick={() => a.rename()} /> : null}
@@ -262,6 +263,17 @@ export function StatusBar({ model }) {
 
 // ---- context menu ----
 
+// Hands (LordOS's AI agents): the menu says what it is (handsPopup on its box) and each row passes its own mark, so
+// lord-server refuses an agent's click or key on a row only the person chooses (Files' "Share with an Android app",
+// handsDeny 'never'; "Empty Trash", "Delete Immediately", final) and lets the ordinary rows through. A row whose submenu
+// holds such a row carries a never mark of no size. The same helper as Flow's, Cube's and Classic's Menu.jsx, kept
+// here (no SDK import): the theme also runs on a LordOS whose SDK has no such helper. ContextMenu.handsMarks says to
+// LordOS that this skin carries the marks (else LordOS marks the whole menu as its strongest row: sdk/appskins.jsx).
+const rowDeny = (it) => (!it || typeof it !== 'object' || !it.handsDeny ? undefined : it.handsDeny === 'never' ? 'never' : true);
+const holdsPersonRow = (items) => (!Array.isArray(items) ? !!items
+  : items.some((it) => !!it && typeof it === 'object' && (rowDeny(it) !== undefined || it.final === true || (!!it.submenu && holdsPersonRow(it.submenu)))));
+const SUBMENU_MARK_STYLE = { position: 'absolute', left: 0, top: 0, width: 0, height: 0 };
+
 function MenuRow({ t, font, it, onDone }) {
   const [hover, setHover] = useState(false);
   if (it === '-') return <View style={{ height: 1, marginVertical: 3, marginHorizontal: 2, backgroundColor: t.separator }} />;
@@ -278,11 +290,12 @@ function MenuRow({ t, font, it, onDone }) {
   const sub = Array.isArray(it.submenu) ? it.submenu : null;
   return (
     <View onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}
-      onClick={() => { if (it.disabled || sub) return; onDone(); it.onClick?.(); }}
+      onClick={() => { if (it.disabled || sub) return; onDone(); it.onClick?.(); }} handsFinal={it.final === true ? true : undefined} handsDeny={rowDeny(it)}
       style={{ height: 22, flexDirection: 'row', alignItems: 'center', paddingStart: 22, paddingEnd: 10, gap: 12, backgroundColor: lit ? t.accent : 'transparent', opacity: it.disabled ? 0.45 : 1 }}>
       {it.checked ? <Text style={{ position: 'absolute', left: 7, fontSize: 11, color: lit ? '#fff' : t.text }}>✓</Text> : null}
       <Text style={{ flex: 1, fontSize: 12, color: lit ? '#ffffff' : it.danger ? '#c8302a' : t.text, whiteSpace: 'nowrap', textAlign: 'start', ...fontOf(font) }}>{it.label}</Text>
       {sub ? <Text style={{ fontSize: 9, color: lit ? '#fff' : t.text }}>▶</Text> : it.hint ? <Text style={{ fontSize: 11, color: lit ? '#fff' : t.textDim, ...fontOf(font) }}>{it.hint}</Text> : null}
+      {it.submenu && holdsPersonRow(it.submenu) ? <View handsDeny="never" style={SUBMENU_MARK_STYLE} /> : null}
       {sub && hover ? (
         <View style={{ position: 'absolute', insetInlineStart: 186, top: -3 }}><MenuBox t={t} font={font} items={sub} onDone={onDone} /></View>
       ) : null}
@@ -292,7 +305,7 @@ function MenuRow({ t, font, it, onDone }) {
 
 function MenuBox({ t, font, items, onDone }) {
   return (
-    <View style={{ minWidth: 190, paddingVertical: 2, backgroundColor: t.popupBg, border: '1px solid #868686', boxShadow: '2px 2px 3px rgba(0,0,0,0.3)' }}>
+    <View handsPopup style={{ minWidth: 190, paddingVertical: 2, backgroundColor: t.popupBg, border: '1px solid #868686', boxShadow: '2px 2px 3px rgba(0,0,0,0.3)' }}>
       {items.map((it, i) => <MenuRow key={i} t={t} font={font} it={it} onDone={onDone} />)}
     </View>
   );
@@ -313,5 +326,7 @@ export function ContextMenu({ model }) {
     </View>
   );
 }
+
+ContextMenu.handsMarks = true;     // the rows carry their own marks (above): LordOS doesn't mark the menu whole
 
 export const filesSkin = { toolbar: Toolbar, addressBar: AddressBar, sidebar: TaskPane, itemView: ItemView, statusBar: StatusBar, contextMenu: ContextMenu };

@@ -41,5 +41,20 @@ for (const folder of ['flow', 'cube', 'classic']) {
   for (const it of [{ handsDeny: 'never' }, { handsDeny: true }, { handsDeny: 'person' }, { handsDeny: 1 }, { label: 'x' }, { handsDeny: '' }])
     yes(`${folder}: row and submenu agree on ${JSON.stringify(it)}`, holdsPersonRow([it]) === (rowDeny(it) !== undefined));
 }
+// Luna's app skins draw Files' (and Terminal's, the Editor's) context menu themselves (skins/files.jsx): the same marks,
+// handsPopup on the menu's box, and ContextMenu.handsMarks so LordOS knows the rows carry them; its Empty Trash task is
+// final (LordOS QA Round 7, HL-1)
+{
+  const m = fs.readFileSync(path.join(root, 'luna', 'skins', 'files.jsx'), 'utf8');
+  yes('luna skin: the menu box says handsPopup', /<View handsPopup style=\{\{ minWidth: 190/.test(m));
+  yes('luna skin: a row passes its marks', /handsFinal=\{it\.final === true \? true : undefined\} handsDeny=\{rowDeny\(it\)\}/.test(m));
+  yes('luna skin: the submenu mark', /it\.submenu && holdsPersonRow\(it\.submenu\) \? <View handsDeny="never" style=\{SUBMENU_MARK_STYLE\} \/>/.test(m));
+  yes('luna skin: it says it carries the marks', /^ContextMenu\.handsMarks = true;/m.test(m));
+  yes('luna skin: Empty Trash is a final task', /label=\{tr\('files\.menu\.emptyTrash'\)\} onClick=\{a\.emptyTrash\} final \/>/.test(m) && /handsFinal=\{final === true \? true : undefined\}/.test(m));
+  const a = m.indexOf('const rowDeny = '), b = m.indexOf('const SUBMENU_MARK_STYLE');
+  const { rowDeny, holdsPersonRow } = new Function(`${m.slice(a, b)}; return { rowDeny, holdsPersonRow };`)();
+  yes('luna skin: the share row is never', rowDeny({ label: 'Share', handsDeny: 'never' }) === 'never' && holdsPersonRow([{ final: true }]) && !holdsPersonRow([{ label: 'Open' }]));
+  for (const f of ['terminal.jsx', 'editor.jsx']) yes(`luna skin: ${f} uses the same marked menu`, /import \{ ContextMenu \} from '\.\/files\.jsx';/.test(fs.readFileSync(path.join(root, 'luna', 'skins', f), 'utf8')));
+}
 console.log(`menu-marks-test: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
