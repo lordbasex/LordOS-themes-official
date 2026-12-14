@@ -47,5 +47,12 @@ for (const [f, name] of [['flow/components/Launchpad.jsx', 'Flow\'s launcher'], 
 yes('Classic\'s start menu: the selected row and group are lit', (src('classic/components/StartMenu.jsx').match(/handsSelected=\{!!selected\}/g) || []).length === 2);
 yes('Workspaces\' Search: the selected result and app are lit', (src('workspaces/components/Search.jsx').match(/handsSelected=\{!!selected\}/g) || []).length === 2);
 yes('Luna\'s start menu has no search field (nothing for Enter to run)', !/TextInput|SearchField/.test(src('luna/components/StartMenu.jsx')));
+// (follow-up) a launcher's tile of an app only the person opens is final (SDK appPersonOnly, guarded for an older LordOS)
+for (const f of ['flow/components/Launchpad.jsx', 'cube/components/Launcher.jsx', 'workspaces/components/Search.jsx', 'classic/components/StartMenu.jsx']) {
+  const m = src(f);
+  yes(`${f}: the person-only test, guarded`, /const personOnly = \(id\) => \{ try \{ return typeof SDK\.appPersonOnly === 'function' && !!SDK\.appPersonOnly\(id\); \} catch \(e\) \{ return false; \} \};/.test(m));
+  yes(`${f}: the tiles say it`, /handsFinal=\{personOnly\(a\.id\) \|\| undefined\}/.test(m) || /final=\{personOnly\(a\.id\)\}/.test(m));
+}
+yes('classic: its pinned tiles and its app rows (All apps, recent)', (src('classic/components/StartMenu.jsx').match(/personOnly\(a\.id\)/g) || []).length === 3);
 console.log(`session-rows-test: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
