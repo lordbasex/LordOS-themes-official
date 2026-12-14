@@ -5,8 +5,9 @@
 //
 // The skin only draws and asks: everything it does is a call to model.actions, and Files does it with its own checks
 // (read-only folders, lord.fs's protected folders, confirmations, the Trash). It reads nothing from the disk itself.
-import { View, Text, ScrollView, TextInput, addListener, useTheme, useThemeFont, PackIcon, formatBytes, formatDate, formatTime, direction, t as tr } from '@lordos/sdk';
-import { useEffect, useState } from 'react';
+import { View, Text, ScrollView, TextInput, useTheme, useThemeFont, PackIcon, formatBytes, formatDate, formatTime, direction, t as tr,
+  takeTextFocus, releaseTextFocus, focusToken, restoreFocus, textFocusOwner } from '@lordos/sdk';
+import { useEffect, useRef, useState } from 'react';
 import { RoundArrow, Folder } from '../glyphs.jsx';
 
 // a modification date as Files' own list shows it (sdk/fileparts.jsx when): the skin's mtime is in milliseconds. Until
@@ -274,7 +275,7 @@ const holdsPersonRow = (items) => (!Array.isArray(items) ? !!items
   : items.some((it) => !!it && typeof it === 'object' && (rowDeny(it) !== undefined || it.final === true || (!!it.submenu && holdsPersonRow(it.submenu)))));
 const SUBMENU_MARK_STYLE = { position: 'absolute', left: 0, top: 0, width: 0, height: 0 };
 
-function MenuRow({ t, font, it, onDone }) {
+function MenuRow({ t, font, it, onDone, active, subActive, subOpen, onHover }) {
   const [hover, setHover] = useState(false);
   if (it === '-') return <View style={{ height: 1, marginVertical: 3, marginHorizontal: 2, backgroundColor: t.separator }} />;
   if (it.header) return <Text style={{ fontSize: 11, fontWeight: 700, color: t.textDim, paddingHorizontal: 22, paddingVertical: 3, textAlign: 'start', ...fontOf(font) }}>{it.header}</Text>;
@@ -286,42 +287,94 @@ function MenuRow({ t, font, it, onDone }) {
       </View>
     );
   }
-  const lit = hover && !it.disabled;
+  const lit = (hover || active) && !it.disabled;
   const sub = Array.isArray(it.submenu) ? it.submenu : null;
   return (
-    <View onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}
+    <View onMouseEnter={() => { setHover(true); onHover?.(); }} onMouseLeave={() => setHover(false)}
       onClick={() => { if (it.disabled || sub) return; onDone(); it.onClick?.(); }} handsFinal={it.final === true ? true : undefined} handsDeny={rowDeny(it)}
       style={{ height: 22, flexDirection: 'row', alignItems: 'center', paddingStart: 22, paddingEnd: 10, gap: 12, backgroundColor: lit ? t.accent : 'transparent', opacity: it.disabled ? 0.45 : 1 }}>
       {it.checked ? <Text style={{ position: 'absolute', left: 7, fontSize: 11, color: lit ? '#fff' : t.text }}>✓</Text> : null}
       <Text style={{ flex: 1, fontSize: 12, color: lit ? '#ffffff' : it.danger ? '#c8302a' : t.text, whiteSpace: 'nowrap', textAlign: 'start', ...fontOf(font) }}>{it.label}</Text>
       {sub ? <Text style={{ fontSize: 9, color: lit ? '#fff' : t.text }}>▶</Text> : it.hint ? <Text style={{ fontSize: 11, color: lit ? '#fff' : t.textDim, ...fontOf(font) }}>{it.hint}</Text> : null}
       {it.submenu && holdsPersonRow(it.submenu) ? <View handsDeny="never" style={SUBMENU_MARK_STYLE} /> : null}
-      {sub && hover ? (
-        <View style={{ position: 'absolute', insetInlineStart: 186, top: -3 }}><MenuBox t={t} font={font} items={sub} onDone={onDone} /></View>
+      {sub && (hover || subOpen) ? (
+        <View style={{ position: 'absolute', insetInlineStart: 186, top: -3 }}><MenuBox t={t} font={font} items={sub} onDone={onDone} active={subOpen ? subActive : -1} /></View>
       ) : null}
     </View>
   );
 }
 
-function MenuBox({ t, font, items, onDone }) {
+function MenuBox({ t, font, items, onDone, active = -1, subActive = -1, subOpen = false, onHover }) {
   return (
     <View handsPopup style={{ minWidth: 190, paddingVertical: 2, backgroundColor: t.popupBg, border: '1px solid #868686', boxShadow: '2px 2px 3px rgba(0,0,0,0.3)' }}>
-      {items.map((it, i) => <MenuRow key={i} t={t} font={font} it={it} onDone={onDone} />)}
+      {items.map((it, i) => <MenuRow key={i} t={t} font={font} it={it} onDone={onDone} active={i === active} subOpen={i === active && subOpen} subActive={subActive}
+        onHover={onHover ? () => onHover(i) : undefined} />)}
     </View>
   );
 }
 
+// a row the keyboard stops on: not a separator, header, note, colour row or a disabled one
+const keyRow = (it) => !!it && typeof it === 'object' && !it.header && !it.note && !it.swatches && !it.disabled;
+const stepRow = (list, from, d) => {
+  const n = list.length;
+  for (let k = 1; k <= n; k++) { const i = (((from < 0 ? (d > 0 ? -1 : 0) : from) + d * k) % n + n) % n; if (keyRow(list[i])) return i; }
+  return -1;
+};
+const agentKey = () => { try { return typeof lord !== 'undefined' && !!lord.hands?.injecting?.(); } catch (e) { return false; } };
+
+// The keyboard (LordOS QA Round 7, K-1): ↑/↓ move (and wrap, skipping separators, headers and disabled rows), Home/End
+// jump, Enter or Space choose, → (← in Arabic and Hebrew) opens a submenu and ← closes it, Escape closes one level.
+// The menu holds the keys while it is open (takeTextFocus), as LordOS's own context menu does, and gives them back.
 export function ContextMenu({ model }) {
   const t = useTheme();
   const font = useThemeFont();
-  useEffect(() => addListener('keydown', (e) => { if (e.key === 'Escape') model.close(); }), [model.close]);
+  const [active, setActive] = useState(-1);
+  const [sub, setSub] = useState(null);           // { row, active } while a submenu is open from the keyboard
+  const st = { items: model.items, active, sub, close: model.close };
+  const ref = useRef(st);
+  ref.current = st;
+  useEffect(() => {
+    const prev = focusToken();
+    const tok = {};
+    const onKey = (e) => {
+      const { items, active: a0, sub: s, close } = ref.current;
+      const rtl = direction() === 'rtl';
+      const fwd = rtl ? 'ArrowLeft' : 'ArrowRight', back = rtl ? 'ArrowRight' : 'ArrowLeft';
+      const list = s ? items[s.row].submenu : items, a = s ? s.active : a0;
+      const set = (i) => { if (i < 0) return; if (s) setSub({ ...s, active: i }); else setActive(i); };
+      const it = list[a];
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') set(stepRow(list, a, e.key === 'ArrowDown' ? 1 : -1));
+      else if (e.key === 'Home' || e.key === 'End') set(stepRow(list, e.key === 'Home' ? -1 : 0, e.key === 'Home' ? 1 : -1));
+      else if (e.key === fwd) { if (!s && keyRow(it) && Array.isArray(it.submenu)) setSub({ row: a, active: stepRow(it.submenu, -1, 1) }); }
+      else if (e.key === back) { if (s) setSub(null); }
+      else if (e.key === 'Escape') { if (s) setSub(null); else close(); }
+      else if (e.key === 'Enter' || e.key === ' ' || e.key === 'Space') {
+        if (!keyRow(it)) return true;
+        // a row only the person chooses (LordOS Hands): never chosen by an AI agent's key (lord-server refuses those keys
+        // while this menu shows; this is the second check)
+        if ((rowDeny(it) !== undefined || it.final === true) && agentKey()) return true;
+        if (!s && Array.isArray(it.submenu)) { setSub({ row: a, active: stepRow(it.submenu, -1, 1) }); return true; }
+        if (it.submenu) return true;
+        close();
+        it.onClick?.();
+      }
+      return true;
+    };
+    takeTextFocus(tok, onKey);
+    return () => {
+      const mine = textFocusOwner() === tok;
+      releaseTextFocus(tok);
+      if (mine) restoreFocus(prev);
+    };
+  }, []);
   const b = model.bounds || { w: 800, h: 600 };
   const rows = model.items.reduce((h, it) => h + (it === '-' ? 7 : it.swatches ? 22 : 22), 6);
   const x = Math.max(0, Math.min(model.x, b.w - 200)), y = Math.max(0, Math.min(model.y, b.h - rows));
   return (
     <View style={{ position: 'absolute', left: 0, top: 0, right: 0, bottom: 0 }} onMouseDown={model.close} onContextMenu={model.close}>
       <View style={{ position: 'absolute', left: x, top: y }} onMouseDown={(ev) => ev.stopPropagation()}>
-        <MenuBox t={t} font={font} items={model.items} onDone={model.close} />
+        <MenuBox t={t} font={font} items={model.items} onDone={model.close} active={sub ? sub.row : active} subOpen={!!sub} subActive={sub ? sub.active : -1}
+          onHover={(i) => { setSub(null); setActive(keyRow(model.items[i]) ? i : -1); }} />
       </View>
     </View>
   );
