@@ -1,0 +1,45 @@
+// menu-marks-test.mjs — what each theme's Menu says to LordOS Hands (an AI agent's keys; LordOS docs/HANDS.md).
+//
+//   node tools/menu-marks-test.mjs
+//
+// A menu takes the keys with no node focused, so it carries handsPopup and lord-server asks its rows before an
+// agent's key. This holds that every part is there in Flow's, Cube's and Classic's Menu.jsx (Luna and Workspaces use
+// Classic's), and that ONE test, rowDeny, decides both the mark a row carries itself and whether the row that opens
+// its submenu is marked: a row holdsPersonRow counts for its handsDeny ('never', true, any other) is always marked
+// on the row too.
+import { fileURLToPath } from 'node:url';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+let pass = 0, fail = 0;
+const yes = (name, ok) => { if (ok) pass++; else { fail++; console.log(`FAIL ${name}`); } };
+
+for (const folder of ['flow', 'cube', 'classic']) {
+  const m = fs.readFileSync(path.join(root, folder, 'components', 'Menu.jsx'), 'utf8');
+  yes(`${folder}: the menu's box says handsPopup`, /<View ref=\{[^\n]*?\} handsPopup /.test(m));
+  yes(`${folder}: a row's handsDeny comes from rowDeny`, /handsDeny=\{rowDeny\((it|item)\)\}/.test(m));
+  yes(`${folder}: no second test for the row's mark`, !/handsDeny === 'never' \? 'never' : undefined/.test(m));
+  yes(`${folder}: a final row is marked`, /handsFinal=\{(it|item)\.final === true \? true : undefined\}/.test(m));
+  yes(`${folder}: the row that opens a submenu holding a person's row is marked`, /submenu && holdsPersonRow\((it|item)\.submenu\) \? <View handsDeny="never" style=\{SUBMENU_MARK_STYLE\} \/>/.test(m));
+  yes(`${folder}: no SDK import of the helper (the theme runs on an older LordOS too)`, !/import \{[^}]*\b(holdsPersonRow|rowDeny)\b[^}]*\} from '@lordos\/sdk'/.test(m));
+  // the helper itself, as written in the file
+  const a = m.indexOf('const rowDeny = '), b = m.indexOf('const SUBMENU_MARK_STYLE');
+  yes(`${folder}: the helper is there`, a > 0 && b > a);
+  if (!(a > 0 && b > a)) continue;
+  const { rowDeny, holdsPersonRow } = new Function(`${m.slice(a, b)}; return { rowDeny, holdsPersonRow };`)();
+  for (const d of ['never', true, 'person']) {
+    yes(`${folder}: a row with handsDeny ${d} is marked on the row`, rowDeny({ handsDeny: d }) === (d === 'never' ? 'never' : true));
+    yes(`${folder}: and counted for the submenu's mark`, holdsPersonRow([{ label: 'a' }, { label: 'b', handsDeny: d }]) === true);
+    yes(`${folder}: at any depth`, holdsPersonRow([{ label: 'more', submenu: [{ label: 'deeper', submenu: [{ handsDeny: d }] }] }]) === true);
+  }
+  yes(`${folder}: a free row, a separator: no mark`, rowDeny({ label: 'a' }) === undefined && rowDeny('-') === undefined && rowDeny({ handsDeny: false }) === undefined);
+  yes(`${folder}: a final row counts for the submenu's mark`, holdsPersonRow([{ label: 'Empty Trash…', final: true }]) === true);
+  yes(`${folder}: free rows do not`, holdsPersonRow([{ label: 'a' }, '-', { label: 'b', danger: true, submenu: [{ label: 'c' }] }]) === false);
+  yes(`${folder}: a submenu that is not a list yet counts as holding one`, holdsPersonRow(() => []) === true && holdsPersonRow(null) === false);
+  // every row holdsPersonRow counts for its handsDeny marks itself: the two can never disagree
+  for (const it of [{ handsDeny: 'never' }, { handsDeny: true }, { handsDeny: 'person' }, { handsDeny: 1 }, { label: 'x' }, { handsDeny: '' }])
+    yes(`${folder}: row and submenu agree on ${JSON.stringify(it)}`, holdsPersonRow([it]) === (rowDeny(it) !== undefined));
+}
+console.log(`menu-marks-test: ${pass} passed, ${fail} failed`);
+process.exit(fail ? 1 : 0);
