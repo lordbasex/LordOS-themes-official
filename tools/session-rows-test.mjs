@@ -54,5 +54,14 @@ for (const f of ['flow/components/Launchpad.jsx', 'cube/components/Launcher.jsx'
   yes(`${f}: the tiles say it`, /handsFinal=\{personOnly\(a\.id\) \|\| undefined\}/.test(m) || /final=\{personOnly\(a\.id\)\}/.test(m));
 }
 yes('classic: its pinned tiles and its app rows (All apps, recent)', (src('classic/components/StartMenu.jsx').match(/personOnly\(a\.id\)/g) || []).length === 3);
+// (QA round 8, A-3) and the reason LordOS gives the agent's press is open_app's (SDK appPersonOnlyWhy, guarded), on the
+// tiles, the app rows and the search results (the SDK's finalWhy)
+for (const f of ['flow/components/Launchpad.jsx', 'cube/components/Launcher.jsx', 'workspaces/components/Search.jsx', 'classic/components/StartMenu.jsx']) {
+  const m = src(f);
+  yes(`${f}: the reason, guarded`, /const personOnlyWhy = \(id\) => \{ try \{ return typeof SDK\.appPersonOnlyWhy === 'function' \? SDK\.appPersonOnlyWhy\(id\) : undefined; \} catch \(e\) \{ return undefined; \} \};/.test(m));
+  yes(`${f}: each person-only tile or row says it`, (m.match(/personOnlyWhy\(a\.id\)/g) || []).length === (m.match(/personOnly\(a\.id\)/g) || []).length);
+}
+yes('workspaces: a search result says the SDK\'s reason', /handsFinal=\{it\.final === true \? true : undefined\} handsFinalWhy=\{it\.final === true \? it\.finalWhy : undefined\}/.test(src('workspaces/components/Search.jsx')));
+yes('classic: a search row says the SDK\'s reason', /final=\{it\.final\} finalWhy=\{it\.finalWhy\}/.test(src('classic/components/StartMenu.jsx')) && /handsFinalWhy=\{final === true \? finalWhy : undefined\}/.test(src('classic/components/StartMenu.jsx')));
 console.log(`session-rows-test: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
