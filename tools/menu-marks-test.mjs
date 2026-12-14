@@ -19,15 +19,16 @@ for (const folder of ['flow', 'cube', 'classic']) {
   const m = fs.readFileSync(path.join(root, folder, 'components', 'Menu.jsx'), 'utf8');
   yes(`${folder}: the menu's box says handsPopup`, /<View ref=\{[^\n]*?\} handsPopup /.test(m));
   yes(`${folder}: a row's handsDeny comes from rowDeny`, /handsDeny=\{rowDeny\((it|item)\)\}/.test(m));
+  yes(`${folder}: a row's handsFinal comes from rowFinal (danger and destructive rows auto, as LordOS's menus)`, /handsFinal=\{rowFinal\((it|item)\)\}/.test(m) && !/\.final === true \? true : undefined/.test(m));
   yes(`${folder}: no second test for the row's mark`, !/handsDeny === 'never' \? 'never' : undefined/.test(m));
-  yes(`${folder}: a final row is marked`, /handsFinal=\{(it|item)\.final === true \? true : undefined\}/.test(m));
   yes(`${folder}: the row that opens a submenu holding a person's row is marked`, /submenu && holdsPersonRow\((it|item)\.submenu\) \? <View handsDeny="never" style=\{SUBMENU_MARK_STYLE\} \/>/.test(m));
   yes(`${folder}: no SDK import of the helper (the theme runs on an older LordOS too)`, !/import \{[^}]*\b(holdsPersonRow|rowDeny)\b[^}]*\} from '@lordos\/sdk'/.test(m));
   // the helper itself, as written in the file
   const a = m.indexOf('const rowDeny = '), b = m.indexOf('const SUBMENU_MARK_STYLE');
   yes(`${folder}: the helper is there`, a > 0 && b > a);
   if (!(a > 0 && b > a)) continue;
-  const { rowDeny, holdsPersonRow } = new Function(`${m.slice(a, b)}; return { rowDeny, holdsPersonRow };`)();
+  const { rowDeny, holdsPersonRow, rowFinal } = new Function(`${m.slice(a, b)}; return { rowDeny, holdsPersonRow, rowFinal };`)();
+  yes(`${folder}: rowFinal is LordOS's rule`, rowFinal({ final: true }) === true && rowFinal({ danger: true }) === 'auto' && rowFinal({ destructive: true }) === 'auto' && rowFinal({ danger: true, final: false }) === undefined && rowFinal({ label: 'a' }) === undefined);
   for (const d of ['never', true, 'person']) {
     yes(`${folder}: a row with handsDeny ${d} is marked on the row`, rowDeny({ handsDeny: d }) === (d === 'never' ? 'never' : true));
     yes(`${folder}: and counted for the submenu's mark`, holdsPersonRow([{ label: 'a' }, { label: 'b', handsDeny: d }]) === true);
@@ -47,16 +48,20 @@ for (const folder of ['flow', 'cube', 'classic']) {
 {
   const m = fs.readFileSync(path.join(root, 'luna', 'skins', 'files.jsx'), 'utf8');
   yes('luna skin: the menu box says handsPopup', /<View handsPopup style=\{\{ minWidth: 190/.test(m));
-  yes('luna skin: a row passes its marks', /handsFinal=\{it\.final === true \? true : undefined\} handsDeny=\{rowDeny\(it\)\}/.test(m));
+  yes('luna skin: a row passes its marks', /handsFinal=\{rowFinal\(it\)\} handsDeny=\{rowDeny\(it\)\}/.test(m));
   yes('luna skin: the submenu mark', /it\.submenu && holdsPersonRow\(it\.submenu\) \? <View handsDeny="never" style=\{SUBMENU_MARK_STYLE\} \/>/.test(m));
   yes('luna skin: it says it carries the marks', /^ContextMenu\.handsMarks = true;/m.test(m));
   yes('luna skin: Empty Trash is a final task', /label=\{tr\('files\.menu\.emptyTrash'\)\} onClick=\{a\.emptyTrash\} final \/>/.test(m) && /handsFinal=\{final === true \? true : undefined\}/.test(m));
   const a = m.indexOf('const rowDeny = '), b = m.indexOf('const SUBMENU_MARK_STYLE');
-  const { rowDeny, holdsPersonRow } = new Function(`${m.slice(a, b)}; return { rowDeny, holdsPersonRow };`)();
+  const { rowDeny, holdsPersonRow, rowFinal } = new Function(`${m.slice(a, b)}; return { rowDeny, holdsPersonRow, rowFinal };`)();
+  // the same rule as LordOS's own menus (sdk/menunav.js rowFinal): with handsMarks the skin marks its rows itself
+  yes('luna skin: rowFinal is LordOS\'s rule (final true; danger or destructive auto; final: false nothing)',
+    rowFinal({ final: true }) === true && rowFinal({ danger: true }) === 'auto' && rowFinal({ destructive: true }) === 'auto'
+    && rowFinal({ danger: true, final: false }) === undefined && rowFinal({ danger: true, final: true }) === true && rowFinal({ label: 'Open' }) === undefined && rowFinal('-') === undefined);
   yes('luna skin: the share row is never', rowDeny({ label: 'Share', handsDeny: 'never' }) === 'never' && holdsPersonRow([{ final: true }]) && !holdsPersonRow([{ label: 'Open' }]));
   // (K-1) the keyboard: the menu holds the keys, and its Enter never chooses a person's row for an agent
   yes('luna skin: the menu holds the keys while open', /takeTextFocus\(tok, onKey\)/.test(m) && /releaseTextFocus\(tok\)/.test(m));
-  yes('luna skin: Enter skips a person\'s row for an agent', /if \(\(rowDeny\(it\) !== undefined \|\| it\.final === true\) && agentKey\(\)\) return true;/.test(m));
+  yes('luna skin: Enter skips a person\'s row for an agent', /if \(\(rowDeny\(it\) !== undefined \|\| rowFinal\(it\) !== undefined\) && agentKey\(\)\) return true;/.test(m));
   const k1 = m.indexOf('const keyRow = '), k2 = m.indexOf('const agentKey = ');
   const { keyRow, stepRow } = new Function(`${m.slice(k1, k2)}; return { keyRow, stepRow };`)();
   const L = [{ label: 'a' }, '-', { header: 'h' }, { label: 'b', disabled: true }, { label: 'c' }];
