@@ -81,7 +81,9 @@ for (const folder of ['flow', 'cube', 'classic']) {
 for (const [menu, bar] of [['flow/components/Menu.jsx', 'flow/components/MenuBar.jsx'], ['cube/components/Menu.jsx', 'cube/components/TideBar.jsx']]) {
   const m = fs.readFileSync(path.join(root, menu), 'utf8'), b = fs.readFileSync(path.join(root, bar), 'utf8');
   yes(`${menu}: the menu box carries its window`, /<View ref=\{ref\} handsPopup handsWin=\{typeof win === 'string' && win \? win : undefined\}/.test(m));
-  yes(`${bar}: an app's menus pass the focused window, the LordOS menu none`, /win=\{open\.name !== 'logo' && focused \? focused : undefined\}/.test(b));
+  yes(`${bar}: only the app's own menus (app0…) pass the focused window; LordOS, app, Window and Help none`, /win=\{\/\^app\\d\+\$\/\.test\(open\.name\) && focused \? focused : undefined\}/.test(b) && /menus\[`app\$\{i\}`\]/.test(b));
+  const tied = (name) => /^app\d+$/.test(name);
+  yes(`${bar}: the rule ties app0 and app3, never logo, app, window or help`, tied('app0') && tied('app3') && !['logo', 'app', 'window', 'help', 'app0x'].some(tied));
 }
 // (follow-up) Luna's menu: the pointer and the keyboard light one row, the active one
 {
