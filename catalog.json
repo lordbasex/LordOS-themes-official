@@ -103,8 +103,8 @@
     },
     {
      "path": "theme.json",
-     "size": 685,
-     "sha256": "33b369b285e01884d2b3ca8bfad43176e6236bb33ceff7e32346c4830925a402"
+     "size": 706,
+     "sha256": "6aefd657164aa05467fa3707503e95b5d2592ffcae988b1a7be54978d771bc57"
     },
     {
      "path": "tokens.js",
@@ -253,8 +253,8 @@
     },
     {
      "path": "components/Taskbar.jsx",
-     "size": 21711,
-     "sha256": "28240d27152f19d5f84f47ce7a88e6cb0a0c0831db520b51794e2808a60c4820"
+     "size": 21730,
+     "sha256": "74ea6a16016503f0e39bc1503096478d1149e1c18ff297a1beb7838fc1e5ac89"
     },
     {
      "path": "components/Window.jsx",
@@ -273,8 +273,8 @@
     },
     {
      "path": "index.jsx",
-     "size": 17432,
-     "sha256": "38dfac4e322f6e4aa57c6278b55acdce9f420ef48353b23e0d4fb9a7dd9b056f"
+     "size": 17451,
+     "sha256": "c011e4b8f4b9679acc16a34178635cf4d1e9147f3478000fc7905551f6626869"
     },
     {
      "path": "placement.js",
@@ -288,8 +288,8 @@
     },
     {
      "path": "theme.json",
-     "size": 706,
-     "sha256": "edc555ba5fd8880a0306c377a9bdcc2a8dd7c7dc5999a820b6b75f74b3844805"
+     "size": 727,
+     "sha256": "f60aa491375fa689b3db56fb07b44dcb9e5aabbe2947b024ed351b041121e518"
     },
     {
      "path": "tokens.js",
@@ -758,8 +758,8 @@
     },
     {
      "path": "theme.json",
-     "size": 773,
-     "sha256": "06700212f264840e47cffbc2830e3311e49ded3d5c161b488ad2928ea8a5bb3d"
+     "size": 794,
+     "sha256": "76abdb05c853678db22a96079ca6854fe317e757c218d7465ddb614ae5482a82"
     },
     {
      "path": "tokens.js",
@@ -1233,8 +1233,8 @@
     },
     {
      "path": "theme.json",
-     "size": 867,
-     "sha256": "67e00694307e551ed97b2c834b1ce966c90f574c1a72c7b6f8cf0da2c14b65fb"
+     "size": 892,
+     "sha256": "efbdb2efe76aaf75f145fc65e43e8bd175ee94120901f4fdc6d48eb946145f63"
     },
     {
      "path": "tokens.js",
