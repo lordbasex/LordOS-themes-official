@@ -58,8 +58,8 @@
     },
     {
      "path": "components/ControlCenter.jsx",
-     "size": 20562,
-     "sha256": "8f0af22b40075e2500847de5f392463d0ce6c8d8f8a91f082a0fc60de6ede7de"
+     "size": 20697,
+     "sha256": "3f323445ba1f410b01abdac068e529a5270172e598786327c5fef054687e2247"
     },
     {
      "path": "components/Dock.jsx",
@@ -93,8 +93,8 @@
     },
     {
      "path": "index.jsx",
-     "size": 21515,
-     "sha256": "c85af8e45a43d6e0cf9edd590f76ffd7ec1b2257cd46580596a41c36f833eeae"
+     "size": 21680,
+     "sha256": "1aa5a24dc7cdc5d3403ff9edbc73852fd1347b8b8df8e9444c46396081a35157"
     },
     {
      "path": "minimize.js",
@@ -103,8 +103,8 @@
     },
     {
      "path": "theme.json",
-     "size": 706,
-     "sha256": "6aefd657164aa05467fa3707503e95b5d2592ffcae988b1a7be54978d771bc57"
+     "size": 752,
+     "sha256": "2b0d143696223e4b3c81b99c818f078bc18c110dd6f09a87754bb7fac72624bb"
     },
     {
      "path": "tokens.js",
@@ -273,8 +273,8 @@
     },
     {
      "path": "index.jsx",
-     "size": 17451,
-     "sha256": "c011e4b8f4b9679acc16a34178635cf4d1e9147f3478000fc7905551f6626869"
+     "size": 17543,
+     "sha256": "cbe2e0126117e2f2dee350190b889a58ae03292aa7ceff1acd808198217bea75"
     },
     {
      "path": "placement.js",
@@ -288,8 +288,8 @@
     },
     {
      "path": "theme.json",
-     "size": 727,
-     "sha256": "f60aa491375fa689b3db56fb07b44dcb9e5aabbe2947b024ed351b041121e518"
+     "size": 773,
+     "sha256": "7773676e3dfdd9a7aa59366587956811e45d9db94a4b3ac8a9d5f2b85c8138c2"
     },
     {
      "path": "tokens.js",
